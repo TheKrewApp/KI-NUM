@@ -76,3 +76,19 @@ func (m Matrix) Copy() Matrix {
 	}
 	return n
 }
+
+func (m Matrix) MulVec(v vector.Vector2) vector.Vector2 {
+	lm := len(m)
+	lv := len(v)
+
+	Mv := make(vector.Vector2, lm)
+	for i := 0; i < lm; i++ {
+		sum := 0.0
+		for j := 0; j < lv; j++ {
+			sum += m[i][j] * v[j]
+		}
+		Mv[i] = sum
+	}
+
+	return Mv
+}
