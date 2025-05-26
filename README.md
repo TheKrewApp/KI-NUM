@@ -13,7 +13,9 @@
 
     2.3. [GaussPivot](#GaussPivot) 
 
-    2.4. [GaussLU](#GaussLU) 
+    2.4. [GaussLU](#GaussLU)
+
+    2.5. [GaussSeidel](#GaussSeidel)
 
 ## Usecases
 
@@ -134,4 +136,33 @@ fmt.Println("U:", U) // Output: U: [[2 1 -1] [0 0.5 0.5] [0 0 -1]]
 fmt.Println(LU.LU()) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 ```
 
+#### Arguments
+`A -> Matrix ([][]float64)` is coefficient matrix (A)
 
+---
+
+### GaussSeidel
+
+Solves a system of linear equations (Ax = b) using the Gauss-Seidel iterative method.
+
+```go
+import (
+	"num/matrix"
+	"num/methods"
+	"num/vector"
+)
+
+A := matrix.Matrix{
+	{4, 1, 2},
+	{1, 3, 1},
+	{0, 1, 5},
+}
+b := vector.Vector2{4, 5, 6}
+
+x := methods.GaussSeidel(a, b)
+fmt.Println(x) // Output: &[0.2075471698113207 1.2830188679245282 0.9433962264150944] 
+```
+
+#### Arguments
+`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`b -> Vector2 ([]float64)` is right-hand side vector (b)
