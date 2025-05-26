@@ -224,6 +224,7 @@ fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.943396226415
 
 `tol -> float64` is tolerance limit for output calculation
 
+---
 
 ### LUDecompose
 
@@ -248,5 +249,4 @@ A.FromLU()
 fmt.Println(A) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 ```
 
----
 
