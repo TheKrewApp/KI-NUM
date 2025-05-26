@@ -5,6 +5,9 @@
 2. [Methods](#Methods)
 
     2.1. [Midpointrule](#Midpointrule)
+    2.2. [Gauss](#Gauss)
+    2.3. [GaussPivot](#GaussPivot)
+    2.4. [GaussLU](#GaussLU)
 
 ## Usecases
 
