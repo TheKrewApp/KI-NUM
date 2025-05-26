@@ -7,11 +7,11 @@ import (
 	"num/vector"
 )
 
-func GaussSeidel(a matrix.Matrix, b vector.Vector2) *vector.Vector2 {
+func GaussSeidel(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) *vector.Vector2 {
 	n := len(b)
 	x := make(vector.Vector2, n)
 	// max iterations
-	for iter := 0; iter < 1000000000; iter++ {
+	for iter := 0; iter < maxIter; iter++ {
 		for i := 0; i < n; i++ {
 			sum := 0.0
 			for k := 0; k < len(a[i]); k++ {
@@ -35,7 +35,7 @@ func GaussSeidel(a matrix.Matrix, b vector.Vector2) *vector.Vector2 {
 			sum += math.Abs(Ax[i] - b[i])
 		}
 		// tolerance
-		if sum < 0.000000000000001 {
+		if sum < tol {
 			return &x
 		}
 	}

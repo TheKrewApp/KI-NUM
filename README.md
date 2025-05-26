@@ -167,7 +167,10 @@ A := matrix.Matrix{
 }
 b := vector.Vector2{4, 5, 6}
 
-x := methods.GaussSeidel(a, b)
+maxIter := 100000000
+tol := 0.000000000001
+
+x := methods.GaussSeidel(a, b, maxIter, tol)
 fmt.Println(x) // Output: &[0.2075471698113207 1.2830188679245282 0.9433962264150944] 
 ```
 
@@ -176,3 +179,7 @@ fmt.Println(x) // Output: &[0.2075471698113207 1.2830188679245282 0.943396226415
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
 
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
+
+`maxIter -> int` is limit for iterations to stop endless loop
+
+`tol -> float64` is tolerance limit for output calculation
