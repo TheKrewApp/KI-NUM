@@ -47,8 +47,11 @@ fmt.Println(result) // Output: ≈ 5.8696
 #### Arguments
 
 `f -> f(x float64) float64` is integrated function
+
 `a -> float64` is lower limit of integration
+
 `b -> float64` is upper limit of integration
+
 `n -> int` is number of subintervals (n > 0)
 
 ---
@@ -76,7 +79,9 @@ fmt.Println(x) // Output: [2 3 -1]
 ```
 
 #### Arguments
+
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
+
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
 
 ---
@@ -104,7 +109,9 @@ fmt.Println(x) // Output: [2 3 -1]
 ```
 
 #### Arguments
+
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
+
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
 
 ---
@@ -137,6 +144,7 @@ fmt.Println(LU.LU()) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 ```
 
 #### Arguments
+
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
 
 ---
@@ -164,5 +172,7 @@ fmt.Println(x) // Output: &[0.2075471698113207 1.2830188679245282 0.943396226415
 ```
 
 #### Arguments
+
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
+
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
