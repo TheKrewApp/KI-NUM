@@ -1,1 +1,116 @@
 # KI-NUM
+
+## Usecases
+
+**TBD**
+
+## Methods
+
+### Midpointrule
+
+estimate the value of an integral
+
+
+
+```go
+import (
+    "math"
+    "num/methods"
+)
+
+func f(x float64) float64 {
+    return math.Pow(x, 2) * math.Sin(x)
+}
+
+result := methods.Midpointrule(f, 0, math.Pi, 10000)
+fmt.Println(result) // Output: ≈ 5.8696
+```
+
+#### Arguments
+
+`f -> f(x float64) float64` is integrated function
+`a -> float64` is lower limit of integration
+`b -> float64` is upper limit of integration
+`n -> int` is number of subintervals (n > 0)
+
+### Gauss
+
+Solve a system of linear equations (Ax = b) using Gaussian elimination.
+
+```go
+import (
+    "num/matrix"
+    "num/vector"
+    "num/methods"
+)
+
+A := matrix.Matrix{
+    {2, 1, -1},
+    {-3, -1, 2},
+    {-2, 1, 2},
+}
+b := vector.Vector2{8, -11, -3}
+
+x := methods.Gauss(A, b)
+fmt.Println(x) // Output: [2 3 -1]
+```
+
+#### Arguments
+`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`b -> Vector2 ([]float64)` is right-hand side vector (b)
+
+
+### GaussPivot
+
+Like `Gauss`, but uses partial pivoting for better numerical stability.
+
+```go
+import (
+    "num/matrix"
+    "num/vector"
+    "num/methods"
+)
+
+A := matrix.Matrix{
+    {2, 1, -1},
+    {-3, -1, 2},
+    {-2, 1, 2},
+}
+b := vector.Vector2{8, -11, -3}
+
+x := methods.GaussPivot(A, b)
+fmt.Println(x) // Output: [2 3 -1]
+```
+
+#### Arguments
+`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`b -> Vector2 ([]float64)` is right-hand side vector (b)
+
+### GaussLU
+
+Performs LU decomposition of matrix (A) (factorizes (A = LU)).
+
+```go
+import (
+    "num/matrix"
+    "num/vector"
+    "num/methods"
+)
+
+A := matrix.Matrix{
+    {2, 1, -1},
+    {-3, -1, 2},
+    {-2, 1, 2},
+}
+b := vector.Vector2{8, -11, -3}
+
+LU := methods.GaussLU(A)
+L := LU.LowerTri()
+U := LU.UpperTri()
+
+fmt.Println("L:", L) // Output: L: [[1 0 0] [-1.5 1 0] [-1 4 1]]
+fmt.Println("U:", U) // Output: U: [[2 1 -1] [0 0.5 0.5] [0 0 -1]]
+fmt.Println(LU.LU()) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
+```
+
+
