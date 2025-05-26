@@ -187,6 +187,8 @@ fmt.Println(x) // Output: [0.2075471698113207 1.2830188679245282 0.9433962264150
 
 `tol -> float64` is tolerance limit for output calculation
 
+---
+
 ### Jacobi
 
 Solves a system of linear equations (Ax = b) using the Jacobi iterative method.
