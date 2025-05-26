@@ -1,8 +1,14 @@
 # KI-NUM
 
+## Table of Content
+1. [Usecases](Usecases)
+2. [Methods](Methods)
+    2.1. [Midpointrule](Midpointrule)
+
 ## Usecases
 
 **TBD**
+
 
 ## Methods
 
@@ -33,6 +39,8 @@ fmt.Println(result) // Output: ≈ 5.8696
 `b -> float64` is upper limit of integration
 `n -> int` is number of subintervals (n > 0)
 
+---
+
 ### Gauss
 
 Solve a system of linear equations (Ax = b) using Gaussian elimination.
@@ -59,6 +67,7 @@ fmt.Println(x) // Output: [2 3 -1]
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
 
+---
 
 ### GaussPivot
 
@@ -85,6 +94,8 @@ fmt.Println(x) // Output: [2 3 -1]
 #### Arguments
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
+
+---
 
 ### GaussLU
 
