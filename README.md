@@ -17,7 +17,9 @@
 
     2.5. [GaussSeidel](#GaussSeidel)
 
-    2.6. [Jacobi](#Jacobi) 
+    2.6. [Jacobi](#Jacobi)
+
+    2.7. [LUDecompose](#LUDecompose)
 
 
 ## Usecases
@@ -138,12 +140,9 @@ A := matrix.Matrix{
 b := vector.Vector2{8, -11, -3}
 
 LU := methods.GaussLU(A)
-L := LU.LowerTri()
-U := LU.UpperTri()
-
-fmt.Println("L:", L) // Output: L: [[1 0 0] [-1.5 1 0] [-1 4 1]]
-fmt.Println("U:", U) // Output: U: [[2 1 -1] [0 0.5 0.5] [0 0 -1]]
-fmt.Println(LU.LU()) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
+// A.FromLU mutates original Matrix
+LU.FromLU()
+fmt.Println(LU) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 ```
 
 #### Arguments
@@ -224,4 +223,30 @@ fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.943396226415
 `maxIter -> int` is limit for iterations to stop endless loop
 
 `tol -> float64` is tolerance limit for output calculation
+
+
+### LUDecompose
+
+Performs LU decomposition of matrix (A) (factorizes (A = LU)).
+
+```go
+import (
+    "num/matrix"
+    "num/vector"
+)
+
+A := matrix.Matrix{
+    {2, 1, -1},
+    {-3, -1, 2},
+    {-2, 1, 2},
+}
+
+// A.LUDecompose mutates original Matrix
+A.LUDecompose()
+// A.FromLU mutates original Matrix
+A.FromLU()
+fmt.Println(A) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
+```
+
+---
 
