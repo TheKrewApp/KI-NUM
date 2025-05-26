@@ -1,31 +1,37 @@
 # KI-NUM
 
 ## Table of Content
-1. [Usecases](#Usecases)
-
-    1.1 TBD
-
-2. [Methods](#Methods)
-
-    2.1. [Midpointrule](#Midpointrule) 
-
-    2.2. [Gauss](#Gauss) 
-
-    2.3. [GaussPivot](#GaussPivot) 
-
-    2.4. [GaussLU](#GaussLU)
-
-    2.5. [GaussSeidel](#GaussSeidel)
-
-    2.6. [Jacobi](#Jacobi)
-
-    2.7. [LUDecompose](#LUDecompose)
+1. [Usecases](#usecases)
+    - [Numerical Integration](#numerical-integration)
+    - [Linear Systems Solvers](#linear-systems-solvers)
+    - [Matrix Decomposition](#matrix-decomposition)
+2. [Methods](#methods)
+    - [Midpointrule](#midpointrule)
+    - [Gauss](#gauss)
+    - [GaussPivot](#gausspivot)
+    - [GaussLU](#gausslu)
+    - [GaussSeidel](#gaussseidel)
+    - [Jacobi](#jacobi)
+    - [LUDecompose](#ludecompose)
 
 
 ## Usecases
 
-**TBD**
+### Numerical Integration
 
+- [Midpointrule](#Midpointrule)
+
+### Linear Systems Solvers
+
+- [Gauss](#Gauss)
+- [GaussPivot](#GaussPivot)
+- [GaussSeidel](#GaussSeidel)
+- [Jacobi](#Jacobi)
+
+### Matrix Decomposition
+
+- [GaussLU](#GaussLU)
+- [LUDecompose](#LUDecompose)
 
 ## Methods
 
