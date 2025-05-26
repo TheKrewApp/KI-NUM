@@ -1,13 +1,22 @@
 package methods
 
 import (
+	"num/log"
 	"num/matrix"
 	"num/vector"
 )
 
 func Gauss(a matrix.Matrix, b vector.Vector2) vector.Vector2 {
 	n := len(b)
+	if n != len(a) || n != len(a[0]) {
+		log.Err("Mismatched lenghts")
+		return nil
+	}
 	ab := a.Bind(b)
+	if ab == nil {
+		log.Err("ab is nil in Bind")
+		return nil
+	}
 
 	for k := 0; k < n-1; k++ {
 		for i := k + 1; i < n; i++ {

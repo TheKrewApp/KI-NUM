@@ -17,6 +17,9 @@
 
     2.5. [GaussSeidel](#GaussSeidel)
 
+    2.6. [Jacobi](#Jacobi) 
+
+
 ## Usecases
 
 **TBD**
@@ -171,7 +174,7 @@ maxIter := 100000000
 tol := 0.000000000001
 
 x := methods.GaussSeidel(a, b, maxIter, tol)
-fmt.Println(x) // Output: &[0.2075471698113207 1.2830188679245282 0.9433962264150944] 
+fmt.Println(x) // Output: [0.2075471698113207 1.2830188679245282 0.9433962264150944] 
 ```
 
 #### Arguments
@@ -183,3 +186,40 @@ fmt.Println(x) // Output: &[0.2075471698113207 1.2830188679245282 0.943396226415
 `maxIter -> int` is limit for iterations to stop endless loop
 
 `tol -> float64` is tolerance limit for output calculation
+
+### Jacobi
+
+Solves a system of linear equations (Ax = b) using the Jacobi iterative method.
+
+```go
+import (
+	"num/matrix"
+	"num/methods"
+	"num/vector"
+)
+
+A := matrix.Matrix{
+	{4, 1, 2},
+	{1, 3, 1},
+	{0, 1, 5},
+}
+b := vector.Vector2{4, 5, 6}
+
+maxIter := 100000000
+tol := 0.000000000001
+
+x := methods.Jacobi(a, b, maxIter, tol)
+fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.9433962264150944]
+ 
+```
+
+#### Arguments
+
+`A -> Matrix ([][]float64)` is coefficient matrix (A)
+
+`b -> Vector2 ([]float64)` is right-hand side vector (b)
+
+`maxIter -> int` is limit for iterations to stop endless loop
+
+`tol -> float64` is tolerance limit for output calculation
+

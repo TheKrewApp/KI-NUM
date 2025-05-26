@@ -1,10 +1,17 @@
 package matrix
 
-import "num/vector"
+import (
+	"num/log"
+	"num/vector"
+)
 
 type Matrix [][]float64
 
 func (m Matrix) Bind(b vector.Vector2) Matrix {
+	if len(m) == 0 || len(m) != len(b) {
+		log.Err("dimension mismatch in Bind")
+		return nil
+	}
 	n := len(b)
 	Ab := make(Matrix, n)
 	for i := 0; i < n; i++ {
@@ -50,22 +57,31 @@ func (m Matrix) UpperTri() Matrix {
 	return U
 }
 
-func (m Matrix) LU() Matrix {
+func (m *Matrix) LUDecompose() {
+	n := len(*m)
+	for k := 0; k < n; k++ {
+		for i := k + 1; i < n; i++ {
+			x := (*m)[i][k] / (*m)[k][k]
+			for j := k; j < n; j++ {
+				(*m)[i][j], (*m)[i][k] = (*m)[i][j]-x*(*m)[k][j], x
+			}
+		}
+	}
+}
+
+func (m *Matrix) FromLU() {
 	L := m.LowerTri()
 	U := m.UpperTri()
-	n := len(m)
-	result := make(Matrix, n)
+	n := len(*m)
 	for i := 0; i < n; i++ {
-		result[i] = make([]float64, n)
 		for j := 0; j < n; j++ {
 			sum := 0.0
 			for k := 0; k < n; k++ {
 				sum += L[i][k] * U[k][j]
 			}
-			result[i][j] = sum
+			(*m)[i][j] = sum
 		}
 	}
-	return result
 }
 
 func (m Matrix) Copy() Matrix {
@@ -80,7 +96,10 @@ func (m Matrix) Copy() Matrix {
 func (m Matrix) MulVec(v vector.Vector2) vector.Vector2 {
 	lm := len(m)
 	lv := len(v)
-
+	if lm == 0 || len(m[0]) != lv {
+		log.Err("dimension mismatch in MulVec")
+		return nil
+	}
 	Mv := make(vector.Vector2, lm)
 	for i := 0; i < lm; i++ {
 		sum := 0.0

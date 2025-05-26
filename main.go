@@ -18,7 +18,9 @@ func main() {
 	}
 	b := vector.Vector2{4, 5, 6}
 
-	x := methods.GaussSeidel(a, b)
+	x := methods.GaussSeidel(a, b, 1000000, 0.000000000000001)
+	x2 := methods.Jacobi(a, b, 1000000, 0.000000000000001)
 	fmt.Println(x)
+	fmt.Println(x2)
 
 }
