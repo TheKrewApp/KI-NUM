@@ -1,9 +1,10 @@
 # KI-NUM
 
 ## Table of Content
-1. [Usecases](Usecases)
-2. [Methods](Methods)
-    2.1. [Midpointrule](Midpointrule)
+1. [Usecases](#Usecases)
+2. [Methods](#Methods)
+
+    2.1. [Midpointrule](#Midpointrule)
 
 ## Usecases
 
