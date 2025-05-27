@@ -7,6 +7,14 @@ import (
 
 type Matrix [][]float64
 
+func NewMatrix(s int) Matrix {
+	x := make(Matrix, s)
+	for i := 0; i < s; i++ {
+		x[i] = make(vector.Vector2, s)
+	}
+	return x
+}
+
 func (m Matrix) Bind(b vector.Vector2) Matrix {
 	if len(m) == 0 || len(m) != len(b) {
 		log.Err("dimension mismatch in Bind")

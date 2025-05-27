@@ -65,6 +65,11 @@ fmt.Println(result) // Output: ≈ 5.8696
 
 `n -> int` is number of subintervals (n > 0)
 
+
+#### Returns
+
+`float64` - the estimated value of the definite integral of `f` over `[a, b]`
+
 ---
 
 ### Gauss
@@ -94,6 +99,10 @@ fmt.Println(x) // Output: [2 3 -1]
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
 
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
+
+#### Returns
+
+`Vector2 ([]float64)` - the solution vector `x` to the linear system `Ax = b`.
 
 ---
 
@@ -125,6 +134,11 @@ fmt.Println(x) // Output: [2 3 -1]
 
 `b -> Vector2 ([]float64)` is right-hand side vector (b)
 
+
+#### Returns
+
+`Vector2 ([]float64)` — the solution vector `x` to the linear system `Ax = b`, using partial pivoting.
+
 ---
 
 ### GaussLU
@@ -154,6 +168,10 @@ fmt.Println(LU) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 #### Arguments
 
 `A -> Matrix ([][]float64)` is coefficient matrix (A)
+
+#### Returns
+
+`Matrix ([][]float64)` — the LU-decomposed matrix (combined L and U factors).
 
 ---
 
@@ -192,6 +210,10 @@ fmt.Println(x) // Output: [0.2075471698113207 1.2830188679245282 0.9433962264150
 
 `tol -> float64` is tolerance limit for output calculation
 
+#### Returns
+
+`Vector2 ([]float64)` — the approximate solution vector `x` to the linear system `Ax = b`.
+
 ---
 
 ### Jacobi
@@ -217,7 +239,6 @@ tol := 0.000000000001
 
 x := methods.Jacobi(a, b, maxIter, tol)
 fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.9433962264150944]
- 
 ```
 
 #### Arguments
@@ -229,6 +250,10 @@ fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.943396226415
 `maxIter -> int` is limit for iterations to stop endless loop
 
 `tol -> float64` is tolerance limit for output calculation
+
+#### Returns
+
+`Vector2 ([]float64)` — the approximate solution vector `x` to the linear system `Ax = b`.
 
 ---
 
@@ -254,6 +279,194 @@ A.LUDecompose()
 A.FromLU()
 fmt.Println(A) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 ```
+
+#### Returns
+
+`(mutates Matrix in place)` — the original matrix is overwritten with its LU decomposition.
+
+--- 
+
+### Lagrange 
+
+Constructs the unique interpolating polynomial that passes through a given set of points using the Lagrange basis formula.
+
+```go
+import (
+	"num/matrix"
+	"num/methods"
+	"num/vector"
+)
+
+A := matrix.Matrix{
+	{4, 1, 2},
+	{1, 3, 1},
+	{0, 1, 5},
+}
+b := vector.Vector2{4, 5, 6}
+
+maxIter := 100000000
+tol := 0.000000000001
+
+x := methods.Jacobi(a, b, maxIter, tol)
+fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.9433962264150944]
+```
+
+#### Arguments
+
+`A -> Matrix ([][]float64)` is coefficient matrix (A)
+
+`b -> Vector2 ([]float64)` is right-hand side vector (b)
+
+`maxIter -> int` is limit for iterations to stop endless loop
+
+`tol -> float64` is tolerance limit for output calculation
+
+#### Returns
+
+`Vector2 ([]float64)` — the interpolated values at each point in `t`.
+
+---
+
+### Vandermonde
+
+Finds the coefficients of the interpolating polynomial that passes through a set of points by solving a linear system with the Vandermonde matrix.
+
+```go
+import (
+	"num/matrix"
+	"num/methods"
+	"num/vector"
+)
+
+
+x := vector.Vector2{1, 2, 3, 4, 5, 6}
+y := vector.Vector2{5, 5.1, 5.2, 5, 4.5, 4.2}
+
+v := methods.Vandermonde(x,y)
+
+fmt.Println(v) // Output: [5.30000000000001 -0.6183333333333527 0.3625000000000129 -0.03333333333333737 -0.012499999999999413 0.0016666666666666347]
+```
+
+#### Arguments
+
+`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+
+`y -> Vector2 ([]float64)` is vector of data points on the (Y)-axis
+
+#### Returns
+
+`Vector2 ([]float64)` — the coefficients of the interpolating polynomial (from lowest to highest degree).
+
+---
+
+### Horner
+
+Efficiently evaluates a polynomial at one or more points using Horner’s method.
+
+```go
+import (
+	"num/matrix"
+	"num/methods"
+	"num/vector"
+)
+
+
+x := vector.Vector2{1, 2, 3, 4, 5, 6}
+y := vector.Vector2{5, 5.1, 5.2, 5, 4.5, 4.2}
+
+v := methods.Vandermonde(x,y)
+
+fmt.Println(v) // Output: [5.30000000000001 -0.6183333333333527 0.3625000000000129 -0.03333333333333737 -0.012499999999999413 0.0016666666666666347]
+
+h := methods.Horner(x, v)
+
+fmt.Println(h) // Output: [5 5.1 5.2 5 4.5 4.2] 
+
+```
+
+#### Arguments
+
+`x -> Vector2 ([]float64)` is vector of points on (X)-axis at which to evaluate the polynomial
+
+`coefs -> Vector2 ([]float64)` is vector of coefficients of the polynomial (from lowest to highest degree)
+
+#### Returns
+
+`Vector2 ([]float64)` — the polynomial (Y-axis) values at each point on (X)-axis
+
+#### Plotting
+
+```go
+package main
+
+import (
+	"image/color"
+	"math"
+	"num/log"
+	"num/methods"
+	"num/vector"
+
+	"gonum.org/v1/plot"
+	"gonum.org/v1/plot/plotter"
+	"gonum.org/v1/plot/vg"
+)
+
+func main() {
+	points := 10
+
+	x := make(vector.Vector2, points)
+	y := make(vector.Vector2, points)
+
+	for i := 0; i < points; i++ {
+		x[i] = float64(i)
+		y[i] = math.Cos(x[i])
+	}
+	log.Debug("Data generated")
+
+	v := methods.Vandermonde(x, y)
+	log.Debug("Data processed by Vandermonde")
+
+	res := 100
+	t := make(vector.Vector2, res)
+	for i := 0; i < res; i++ {
+		t[i] = float64(i) * float64(points-1) / float64(res-1)
+	}
+	log.Debug("t generated")
+
+	h := methods.Horner(t, v)
+	log.Debug("Horner Done")
+
+	// Create plot
+	p := plot.New()
+	p.Title.Text = "Polynomial Interpolation"
+	p.X.Label.Text = "x"
+	p.Y.Label.Text = "y"
+
+	// Plot original data points
+	pts := make(plotter.XYs, len(x))
+	for i := range x {
+		pts[i].X = x[i]
+		pts[i].Y = y[i]
+	}
+	scatter, _ := plotter.NewScatter(pts)
+	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
+	p.Add(scatter)
+
+	// Plot interpolated curve
+	curve := make(plotter.XYs, res)
+	for i := 0; i < res; i++ {
+		curve[i].X = t[i]
+		curve[i].Y = h[i]
+	}
+	line, _ := plotter.NewLine(curve)
+	line.Width = vg.Points(3)
+	p.Add(line)
+
+	// Save to PNG
+	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
+}
+```
+
 
 ## Documents
 
