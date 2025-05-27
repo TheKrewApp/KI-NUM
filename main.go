@@ -26,26 +26,18 @@ func main() {
 		y[i] = math.Cos(x[i])
 	}
 
-	log.Debug("Data generated")
-
 	t := make(vector.Vector2, res)
 
 	for i := 0; i < res; i++ {
 		t[i] = float64(i) * float64(points-1) / float64(res-1)
 	}
 
-	log.Debug("t generated")
-
 	v := methods.Vandermonde(x, y)
-
-	log.Debug("Data processed by Vandermonde")
-
 	l := methods.Lagrange(t, x, y)
-
-	log.Debug("Data processed by Vandermonde")
+	n := methods.NewtonInterpolation(x, y)
 
 	hv := methods.Horner(t, v)
-	log.Debug("Horner Done")
+	nv := methods.NewtonEvaluation(t, x, n)
 
 	// Create plot
 	p := plot.New()
@@ -62,6 +54,16 @@ func main() {
 	scatter, _ := plotter.NewScatter(pts)
 	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
 	p.Add(scatter) // Plot interpolated curve
+
+	newton := make(plotter.XYs, res)
+	for i, _ := range t {
+		newton[i].X = t[i]
+		newton[i].Y = nv[i]
+	}
+	newton_line, _ := plotter.NewLine(newton)
+	newton_line.Width = vg.Points(5)
+	newton_line.Color = color.RGBA{R: 255, G: 0, B: 0, A: 255}
+	p.Add(newton_line)
 
 	vander := make(plotter.XYs, res)
 	for i, _ := range t {

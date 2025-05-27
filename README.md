@@ -473,7 +473,7 @@ fmt.Println(h) // Output: [5 5.1 5.2 5 4.5 4.2]
 
 #### Arguments
 
-`x -> Vector2 ([]float64)` is vector of points on (X)-axis at which to evaluate the polynomial
+`t -> Vector2 ([]float64)` is vector of points on (X)-axis at which to evaluate the polynomial
 
 `coefs -> Vector2 ([]float64)` is vector of coefficients of the polynomial (from lowest to highest degree)
 
@@ -553,6 +553,144 @@ func main() {
 }
 ```
 
+---
+
+### NewtonInterpolation
+
+Computes the coefficients (divided differences) for the Newton interpolating polynomial that passes through a given set of points.
+
+```go
+import (
+	"num/methods"
+	"num/vector"
+)
+
+x := vector.Vector2{0, 1, 2}
+y := vector.Vector2{1, 2, 0}
+
+coef := methods.NewtonInterpolation(x, y)
+fmt.Println(coef) // Output: [1 1 -2]
+```
+
+#### Arguments
+
+`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+
+`y -> Vector2 ([]float64)` is vector of data points on the (Y)-axis
+
+
+#### Returns
+
+`Vector2 ([]float64)` — the Newton polynomial coefficients (divided differences).
+
+#### Plotting
+
+To plot the resulting polynomial, use the coefficients with NewtonEvaluation for efficient evaluation at any set of X values.
+
+
+--- 
+
+### NewtonEvaluation
+
+Evaluates the Newton interpolating polynomial (using the coefficients from NewtonInterpolation) at given points.
+
+```go
+import (
+	"num/methods"
+	"num/vector"
+)
+
+x := vector.Vector2{0, 1, 2}
+coef := vector.Vector2{1, 1, -2}
+t := vector.Vector2{0, 0.5, 1, 1.5, 2}
+
+values := methods.NewtonEvaluation(t, x, coef)
+fmt.Println(values) // Output: [1 1.375 2 1.375 0]
+```
+
+#### Arguments
+
+`t -> Vector2 ([]float64)` is vector of points on (X)-axis at which to evaluate the polynomial
+
+`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+
+`coefs -> Vector2 ([]float64)` is vector of coefficients of the polynomial (from lowest to highest degree)
+
+#### Returns
+
+`Vector2 ([]float64)` — the interpolated values at each point in `t`.
+
+#### Plotting
+
+```go
+package main
+
+import (
+	"image/color"
+	"math"
+	"num/log"
+	"num/methods"
+	"num/vector"
+
+	"gonum.org/v1/plot"
+	"gonum.org/v1/plot/plotter"
+	"gonum.org/v1/plot/vg"
+)
+
+func main() {
+	log.LogLevel = 3
+
+	points := 10
+	res := 100
+
+	x := make(vector.Vector2, points)
+	y := make(vector.Vector2, points)
+
+	for i := 0; i < points; i++ {
+		x[i] = float64(i)
+		y[i] = math.Cos(x[i])
+	}
+
+	t := make(vector.Vector2, res)
+
+	for i := 0; i < res; i++ {
+		t[i] = float64(i) * float64(points-1) / float64(res-1)
+	}
+
+	n := methods.NewtonInterpolation(x, y)
+
+	nv := methods.NewtonEvaluation(t, x, n)
+
+	// Create plot
+	p := plot.New()
+	p.Title.Text = "Polynomial Interpolation"
+	p.X.Label.Text = "x"
+	p.Y.Label.Text = "y"
+
+	// Plot original data points
+	pts := make(plotter.XYs, len(x))
+	for i := range x {
+		pts[i].X = x[i]
+		pts[i].Y = y[i]
+	}
+	scatter, _ := plotter.NewScatter(pts)
+	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
+	p.Add(scatter) // Plot interpolated curve
+
+	newton := make(plotter.XYs, res)
+	for i, _ := range t {
+		newton[i].X = t[i]
+		newton[i].Y = nv[i]
+	}
+	newton_line, _ := plotter.NewLine(newton)
+	newton_line.Width = vg.Points(2)
+	newton_line.Color = color.RGBA{R: 255, G: 0, B: 0, A: 255}
+	p.Add(newton_line)
+
+	// Save to PNG
+	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
+}
+```
 
 ## Documents
 
