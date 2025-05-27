@@ -18,6 +18,8 @@
     - [Lagrange](#lagrange)
     - [Vandermonde](#vandermonde)
     - [Horner](#horner)
+    - [NewtonInterpolation](#newtoninterpolation)
+    - [NewtonEvaluation](#newtonevaluation)
 3. [Documents](#documents)
 
 ## Usecases
@@ -42,10 +44,12 @@
 
 - [Lagrange](#lagrange)
 - [Vandermonde](#vandermonde)
+- [NewtonInterpolation](#newtoninterpolation)
+
 
 ### Polynomial Evaluation
 - [Horner](#horner)
-
+- [NewtonEvaluation](#newtonevaluation)
 
 ## Methods
 
