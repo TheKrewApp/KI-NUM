@@ -258,3 +258,7 @@ fmt.Println(A) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 ## Documents
 
 - [Radek Kučera, Zuzana Morávková - Numerická matematika](assets/FINALNI_VERZE_CD.pdf)
+- [Jiří Felcman - Numerická matematika](assets/nm.pdf)
+- [Miroslav Vicher - Numerika](assets/NUMER.PDF)
+- [Vladimír Janovský - Úvod do numerické matematiky](assets/script_num.pdf)
+- [Miroslav Vicher - NUMERICKÁ MATEMATIKA](assets/vicher_nm1.pdf)
