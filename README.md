@@ -13,7 +13,7 @@
     - [GaussSeidel](#gaussseidel)
     - [Jacobi](#jacobi)
     - [LUDecompose](#ludecompose)
-
+3. [Documents](#documents)
 
 ## Usecases
 
@@ -255,4 +255,6 @@ A.FromLU()
 fmt.Println(A) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 ```
 
+## Documents
 
+- [Radek Kučera, Zuzana Morávková - Numerická matematika](assets/FINALNI_VERZE_CD.pdf)
