@@ -16,6 +16,7 @@ func main() {
 	log.LogLevel = 3
 
 	points := 10
+	res := 100
 
 	x := make(vector.Vector2, points)
 	y := make(vector.Vector2, points)
@@ -24,13 +25,8 @@ func main() {
 		x[i] = float64(i)
 		y[i] = math.Cos(x[i])
 	}
+
 	log.Debug("Data generated")
-
-	v := methods.Vandermonde(x, y)
-
-	log.Debug("Data processed by Vandermonde")
-
-	res := 100
 
 	t := make(vector.Vector2, res)
 
@@ -40,8 +36,15 @@ func main() {
 
 	log.Debug("t generated")
 
-	h := methods.Horner(t, v)
+	v := methods.Vandermonde(x, y)
 
+	log.Debug("Data processed by Vandermonde")
+
+	l := methods.Lagrange(t, x, y)
+
+	log.Debug("Data processed by Vandermonde")
+
+	hv := methods.Horner(t, v)
 	log.Debug("Horner Done")
 
 	// Create plot
@@ -60,14 +63,25 @@ func main() {
 	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
 	p.Add(scatter) // Plot interpolated curve
 
-	curve := make(plotter.XYs, 100)
-	for i := range x {
-		curve[i].X = t[i]
-		curve[i].Y = h[i]
+	vander := make(plotter.XYs, res)
+	for i, _ := range t {
+		vander[i].X = t[i]
+		vander[i].Y = hv[i]
 	}
-	line, _ := plotter.NewLine(curve)
-	line.Width = vg.Points(3)
-	p.Add(line)
+	vander_line, _ := plotter.NewLine(vander)
+	vander_line.Width = vg.Points(3)
+	vander_line.Color = color.RGBA{R: 0, G: 255, B: 0, A: 255}
+	p.Add(vander_line)
+
+	lagrange := make(plotter.XYs, res)
+	for i, _ := range t {
+		lagrange[i].X = t[i]
+		lagrange[i].Y = l[i]
+	}
+	lagrange_line, _ := plotter.NewLine(lagrange)
+	lagrange_line.Width = vg.Points(1)
+	lagrange_line.Color = color.RGBA{R: 0, G: 0, B: 255, A: 255}
+	p.Add(lagrange_line)
 
 	// Save to PNG
 	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")

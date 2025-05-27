@@ -5,6 +5,8 @@
     - [Numerical Integration](#numerical-integration)
     - [Linear Systems Solvers](#linear-systems-solvers)
     - [Matrix Decomposition](#matrix-decomposition)
+    - [Polynomial Interpolation](#polynomial-interpolation)
+    - [Polynomial Evaluation](#polynomial_evaluation)
 2. [Methods](#methods)
     - [Midpointrule](#midpointrule)
     - [Gauss](#gauss)
@@ -13,6 +15,9 @@
     - [GaussSeidel](#gaussseidel)
     - [Jacobi](#jacobi)
     - [LUDecompose](#ludecompose)
+    - [Lagrange](#lagrange)
+    - [Vandermonde](#vandermonde)
+    - [Horner](#horner)
 3. [Documents](#documents)
 
 ## Usecases
@@ -32,6 +37,15 @@
 
 - [GaussLU](#GaussLU)
 - [LUDecompose](#LUDecompose)
+
+### Polynomial interpolation
+
+- [Lagrange](#lagrange)
+- [Vandermonde](#vandermonde)
+
+### Polynomial Evaluation
+- [Horner](#horner)
+
 
 ## Methods
 
@@ -325,6 +339,75 @@ fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.943396226415
 
 `Vector2 ([]float64)` — the interpolated values at each point in `t`.
 
+#### Plotting
+
+```go
+package main
+
+import (
+	"image/color"
+	"math"
+	"num/log"
+	"num/methods"
+	"num/vector"
+
+	"gonum.org/v1/plot"
+	"gonum.org/v1/plot/plotter"
+	"gonum.org/v1/plot/vg"
+)
+
+func main() {
+	log.LogLevel = 3
+
+	points := 10
+	res := 100
+
+	x := make(vector.Vector2, points)
+	y := make(vector.Vector2, points)
+
+	for i := 0; i < points; i++ {
+		x[i] = float64(i)
+		y[i] = math.Cos(x[i])
+	}
+
+	t := make(vector.Vector2, res)
+
+	for i := 0; i < res; i++ {
+		t[i] = float64(i) * float64(points-1) / float64(res-1)
+	}
+
+	l := methods.Lagrange(t, x, y)
+
+	// Create plot
+	p := plot.New()
+	p.Title.Text = "Polynomial Interpolation"
+	p.X.Label.Text = "x"
+	p.Y.Label.Text = "y"
+
+	// Plot original data points
+	pts := make(plotter.XYs, len(x))
+	for i := range x {
+		pts[i].X = x[i]
+		pts[i].Y = y[i]
+	}
+	scatter, _ := plotter.NewScatter(pts)
+	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
+	p.Add(scatter) // Plot interpolated curve
+
+	lagrange := make(plotter.XYs, res)
+	for i, _ := range t {
+		lagrange[i].X = t[i]
+		lagrange[i].Y = l[i]
+	}
+	lagrange_line, _ := plotter.NewLine(lagrange)
+	lagrange_line.Width = vg.Points(1)
+	lagrange_line.Color = color.RGBA{R: 0, G: 0, B: 255, A: 255}
+	p.Add(lagrange_line)
+
+	// Save to PNG
+	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
+}
+```
 ---
 
 ### Vandermonde
@@ -356,6 +439,10 @@ fmt.Println(v) // Output: [5.30000000000001 -0.6183333333333527 0.36250000000001
 #### Returns
 
 `Vector2 ([]float64)` — the coefficients of the interpolating polynomial (from lowest to highest degree).
+
+#### Plotting
+
+To plot the resulting polynomial, use the coefficients with Horner for efficient evaluation at any set of X values.
 
 ---
 
@@ -412,7 +499,10 @@ import (
 )
 
 func main() {
+	log.LogLevel = 3
+
 	points := 10
+	res := 100
 
 	x := make(vector.Vector2, points)
 	y := make(vector.Vector2, points)
@@ -421,20 +511,16 @@ func main() {
 		x[i] = float64(i)
 		y[i] = math.Cos(x[i])
 	}
-	log.Debug("Data generated")
 
-	v := methods.Vandermonde(x, y)
-	log.Debug("Data processed by Vandermonde")
-
-	res := 100
 	t := make(vector.Vector2, res)
+
 	for i := 0; i < res; i++ {
 		t[i] = float64(i) * float64(points-1) / float64(res-1)
 	}
-	log.Debug("t generated")
 
-	h := methods.Horner(t, v)
-	log.Debug("Horner Done")
+	v := methods.Vandermonde(x, y)
+
+	hv := methods.Horner(t, v)
 
 	// Create plot
 	p := plot.New()
@@ -450,17 +536,17 @@ func main() {
 	}
 	scatter, _ := plotter.NewScatter(pts)
 	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
-	p.Add(scatter)
+	p.Add(scatter) // Plot interpolated curve
 
-	// Plot interpolated curve
-	curve := make(plotter.XYs, res)
-	for i := 0; i < res; i++ {
-		curve[i].X = t[i]
-		curve[i].Y = h[i]
+	vander := make(plotter.XYs, res)
+	for i, _ := range t {
+		vander[i].X = t[i]
+		vander[i].Y = hv[i]
 	}
-	line, _ := plotter.NewLine(curve)
-	line.Width = vg.Points(3)
-	p.Add(line)
+	vander_line, _ := plotter.NewLine(vander)
+	vander_line.Width = vg.Points(2)
+	vander_line.Color = color.RGBA{R: 0, G: 255, B: 0, A: 255}
+	p.Add(vander_line)
 
 	// Save to PNG
 	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
