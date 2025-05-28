@@ -15,6 +15,7 @@
     - [Horner](#horner)
     - [NewtonInterpolation](#newtoninterpolation)
     - [NewtonEvaluation](#newtonevaluation)
+    - [Least Squares Approximation (LSA)](least-squares-approximation-lsa)
 
 ## Midpointrule
 
@@ -658,4 +659,40 @@ func main() {
 	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
 }
 ```
+
+---
+
+## Least Squares Approximation (LSA)
+Computes the coefficients of the polynomial of specified degree that best fits a set of data points in the least squares sense. The resulting polynomial minimizes the sum of squared differences between the data points and the polynomial values.
+
+```go
+import (
+	"num/methods"
+	"num/vector"
+)
+
+x := vector.Vector2{0, 1, 2, 3}
+y := vector.Vector2{1, 2, 0, 4}
+
+degree := 2
+coef := methods.LSA(x, y, degree)
+fmt.Println(coef) // Output: [a0 a1 a2] (example: [0.5 1.2 -0.3])
+```
+
+### Arguments
+
+`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+
+`y -> Vector2 ([]float64)` is vector of data points on the (Y)-axis
+
+`degree -> int` is the degree of the approximating polynomial
+
+
+### Returns 
+
+`Vector2 ([]float64)` — the coefficients of the least squares polynomial, ordered from constant term up (a₀, a₁, ..., aₙ).
+
+### Plotting 
+
+To plot the resulting polynomial, use the coefficients with Horner for efficient evaluation at any set of X values.
 

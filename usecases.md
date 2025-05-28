@@ -11,39 +11,42 @@
 
 ## Numerical Integration
 
-- [Midpointrule](#Midpointrule)
+- [Midpointrule](methods.md#Midpointrule)
 
 ## Linear Systems Solvers
  
-- [Gauss](#Gauss)
+- [Gauss](methods.md#Gauss)
     - Use for small to medium-sized, well-conditioned linear systems where you don’t expect zeros or very small numbers on the diagonal. It’s a direct method (gives an exact solution in finite steps).
-- [GaussPivot](#GaussPivot)
+- [GaussPivot](methods.md#GaussPivot)
     - Use when your system might have zeros or very small values on the diagonal, or if you want better numerical stability. Partial pivoting helps avoid division by small numbers and reduces rounding errors.
-- [GaussSeidel](#GaussSeidel)
+- [GaussSeidel](methods.md#GaussSeidel)
     - Use for large, sparse, or diagonally dominant systems. It’s an iterative method, so it’s good when you don’t need exact precision or when the system is too big for direct methods. Often converges faster than Jacobi.
-- [Jacobi](#Jacobi)
+- [Jacobi](methods.md#Jacobi)
     - Use for large, sparse, or diagonally dominant systems, especially if you want a simple, parallelizable iterative method. It’s less efficient than Gauss-Seidel but easier to implement in parallel.
 
 ## Matrix Decomposition
 
-- [GaussLU](#GaussLU)
+- [GaussLU](methods.md#GaussLU)
     - Use when you want to perform LU decomposition using Gaussian elimination and return a new matrix containing both L and U factors, leaving the original matrix unchanged. Good for functional-style code or when you need to preserve the input.
-- [LUDecompose](#LUDecompose)
+- [LUDecompose](methods.md#LUDecompose)
     - Use when you want to decompose a matrix in-place for memory efficiency, especially in object-oriented code. This method modifies the original matrix to store the LU factors directly.
 
 ## Polynomial interpolation
 
-- [Lagrange](#lagrange)
+- [Lagrange](methods.md#lagrange)
     - Use for a straightforward, formula-based approach to interpolation. Good for small datasets and when you want a direct mathematical expression, but not efficient for repeated evaluations or large numbers of points.
-- [Vandermonde](#vandermonde)
+- [Vandermonde](methods.md#vandermonde)
     - Use when you want to solve for polynomial coefficients by setting up and solving a linear system with a Vandermonde matrix. Suitable for small systems, but can be numerically unstable for large datasets or closely spaced points.
-- [NewtonInterpolation](#newtoninterpolation)
+- [NewtonInterpolation](methods.md#newtoninterpolation)
     - Use when you want efficient, incremental interpolation—especially if you may add new data points later. Newton’s method is numerically stable and allows for fast evaluation using divided differences.
 
 
 ## Polynomial Evaluation
-- [Horner](#horner)
+- [Horner](methods.md#horner)
     - Use for fast and numerically stable evaluation of polynomials in standard (power) form. Ideal when you have explicit coefficients for ( a_0 + a_1x + a_2x^2 + \ldots ).
-- [NewtonEvaluation](#newtonevaluation)
+- [NewtonEvaluation](methods.md#newtonevaluation)
     - Use for efficient evaluation of polynomials in Newton’s form, especially when you have divided difference coefficients from Newton interpolation. Useful if you’re working with Newton’s method or need to add points incrementally.
 
+## Polynomial Approximation
+- [Least Squares Approximation (LSA)](methods.md#least-squares-approximation-lsa)
+    - Use when you want to fit a polynomial (or other function) to data that may not be exactly interpolatable, especially if you have noisy measurements or more data points than the degree of the polynomial. LSA finds the polynomial that minimizes the sum of squared differences between the data and the fit, making it ideal for trend estimation, data smoothing, or regression analysis. It does not guarantee the curve passes through all points, but provides the best overall fit in the least squares sense.
