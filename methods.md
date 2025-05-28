@@ -814,6 +814,45 @@ if ys == nil {
 
 ---
 
+## EulerStep
+
+Numerically solves an ordinary differential equation (ODE) of the form ( y' = f(x, y) ) with a given initial value using the explicit Euler method. Returns the sequence of ( y ) values at each step.
+
+```go
+import (
+    "num/methods"
+)
+
+func f(x, y float64) float64 {
+    return y - x // Example: y' = y - x
+}
+
+ys := methods.EulerStep(f, 0, 1, 0.1, 10)
+if ys == nil {
+    fmt.Println("Error in EulerStep")
+} else {
+    fmt.Println(*ys) // Output: slice of y values at each step
+}
+```
+
+### Arguments
+
+`f func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
+
+`x0 float64` — initial value of ( x )
+
+`y0 float64` — initial value of ( y )
+
+`h float64` — step size
+
+`n int` — number of steps (must be >= 1)
+
+### Returns 
+
+`vector.Vector2` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
+
+---
+
 ## NonlinearFit
 
 Fits a nonlinear model of the form ( a(p) = a_m \frac{b p}{1 + b p} ) to experimental data by minimizing the sum of squared errors between the model and the data. Uses a grid search over specified parameter ranges to find the best-fit parameters.
