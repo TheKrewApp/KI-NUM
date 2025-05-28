@@ -30,7 +30,7 @@ func GaussSeidel(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) ve
 			x[i] = (b[i] - sum) / a[i][i]
 
 		}
-		Ax := a.MulVec(x)
+		Ax := matrix.MulVec(a, x)
 		if Ax == nil {
 			log.Err("Ax is nil in MulVec")
 			return nil

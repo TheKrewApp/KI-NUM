@@ -11,7 +11,7 @@
     - [Root Finding](usecases.md#root-finding)
     - [ODE Solvers](usecases.md#ode-solvers)
     - [Nonlinear Regression](usecases.md#nonlinear-regression)
-2. [Methods](methods.md)
+2. [**Methods**](methods.md)
     - [Midpointrule](methods.md#midpointrule)
     - [Gauss](methods.md#gauss)
     - [GaussPivot](methods.md#gausspivot)
@@ -29,6 +29,39 @@
     - [EulerStep](methods.md#eulerstep)
     - [NonlinearFit](methods.md#nonlinearfit)
 3. [Documents](#documents)
+
+## Usage
+
+### How to Identify Which Method to Use
+1. Numerical Integration
+    - **Task**: Compute a definite integral (area under a curve).
+    - **Methods**: MidpointRule, SimpsonRule, TrapezoidalRule
+    - **Clues**: You see an integral sign, e.g. (\int_a^b f(x) dx).
+
+2. Root-Finding
+   - **Task**: Find where a function equals zero or where two curves intersect.
+   - **Methods**: Bisection, Newton, Secant
+   - **Clues**: You see “find ( x ) such that ( f(x) = 0 )” or “intersection”.
+
+3. Solving Linear Systems
+   - **Task**: Solve ( A\vec{x} = \vec{b} ) for ( \vec{x} ).
+   - **Methods**: Gauss, GaussPivot, Jacobi, GaussSeidel, LSS
+   - **Clues**: You see a system of equations or a matrix equation. Use LSS if any cell on diagonal is 0.
+
+4. ODE Solving
+   - **Task**: Solve ( y'(x) = f(x, y) ) with initial/boundary conditions.
+   - **Methods**: EulerStep, RungeKutta
+   - **Clues**: You see a differential equation, e.g. ( y'(x) = ... ).
+
+5. Interpolation
+   - **Task**: Find a function that passes through all given data points.
+   - **Methods**: Lagrange, NewtonInterpolation, Vandermonde
+   - **Clues**: “Interpolate”, “find a polynomial through these points”.
+
+6. Approximation/Regression
+   - **Task**: Find a function that best fits data (not necessarily passing through all points).
+   - **Methods**: LSA (for polynomials), NonlinearFit (for nonlinear models)
+   - **Clues**: “Best fit”, “approximate”, “regression”, “least squares”.
 
 
 

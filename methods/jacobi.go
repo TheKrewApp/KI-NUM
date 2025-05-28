@@ -25,7 +25,7 @@ func Jacobi(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) vector.
 		}
 		copy(x0, x)
 
-		Ax := a.MulVec(x0)
+		Ax := matrix.MulVec(a, x0)
 		if Ax == nil {
 			log.Err("Ax is nil in MulVec")
 			return nil

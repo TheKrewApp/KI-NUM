@@ -15,6 +15,67 @@ func NewMatrix(s int) Matrix {
 	return x
 }
 
+func Mul(A, B Matrix) Matrix {
+	if len(A) == 0 || len(B) == 0 || len(A[0]) != len(B) {
+		log.Err("dimension mismatch in Mul")
+		return nil
+	}
+	rows := len(A)
+	cols := len(B[0])
+	inner := len(B)
+	C := NewMatrix(rows)
+	for i := 0; i < rows; i++ {
+		for j := 0; j < cols; j++ {
+			sum := 0.0
+			for k := 0; k < inner; k++ {
+				sum += A[i][k] * B[k][j]
+			}
+			C[i][j] = sum
+		}
+	}
+	return C
+}
+
+func MulVec(A Matrix, v vector.Vector2) vector.Vector2 {
+	lA := len(A)
+	lv := len(v)
+	if lA == 0 || len(A[0]) != lv {
+		log.Err("dimension mismatch in MulVec")
+		return nil
+	}
+	Av := make(vector.Vector2, lA)
+	for i := 0; i < lA; i++ {
+		sum := 0.0
+		for j := 0; j < lv; j++ {
+			sum += A[i][j] * v[j]
+		}
+		Av[i] = sum
+	}
+
+	return Av
+}
+
+func Transpose(A Matrix) Matrix {
+	if len(A) == 0 {
+		return Matrix{}
+	}
+	rows := len(A)
+	cols := len(A[0])
+	T := NewMatrix(cols)
+	for i := 0; i < rows; i++ {
+		for j := 0; j < cols; j++ {
+			T[j][i] = A[i][j]
+		}
+	}
+	return T
+}
+
+/*
+	----------------------------------------------
+		Class Methods
+	----------------------------------------------
+*/
+
 func (m *Matrix) Fill(n float64) {
 	for i := 0; i < len(*m); i++ {
 		for k := 0; k < len((*m)[i]); k++ {
@@ -107,23 +168,4 @@ func (m Matrix) Copy() Matrix {
 		copy(n[i], row)
 	}
 	return n
-}
-
-func (m Matrix) MulVec(v vector.Vector2) vector.Vector2 {
-	lm := len(m)
-	lv := len(v)
-	if lm == 0 || len(m[0]) != lv {
-		log.Err("dimension mismatch in MulVec")
-		return nil
-	}
-	Mv := make(vector.Vector2, lm)
-	for i := 0; i < lm; i++ {
-		sum := 0.0
-		for j := 0; j < lv; j++ {
-			sum += m[i][j] * v[j]
-		}
-		Mv[i] = sum
-	}
-
-	return Mv
 }
