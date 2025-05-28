@@ -15,29 +15,34 @@ import (
 func main() {
 	log.LogLevel = 3
 
-	points := 10
-	res := 100
+	points := 40
+	maxVal := 20.0
+	step := maxVal / float64(points)
+	res := 1000
 
 	x := make(vector.Vector2, points)
 	y := make(vector.Vector2, points)
 
 	for i := 0; i < points; i++ {
-		x[i] = float64(i)
-		y[i] = math.Cos(x[i])
+		x[i] = float64(i) * step
+		y[i] = math.Exp(x[i])
 	}
 
 	t := make(vector.Vector2, res)
 
 	for i := 0; i < res; i++ {
-		t[i] = float64(i) * float64(points-1) / float64(res-1)
+		t[i] = float64(i) * float64(maxVal) / float64(res-1)
 	}
 
 	v := methods.Vandermonde(x, y)
 	l := methods.Lagrange(t, x, y)
 	n := methods.NewtonInterpolation(x, y)
+	ls := methods.LSA(x, y, 10)
 
 	hv := methods.Horner(t, v)
 	nv := methods.NewtonEvaluation(t, x, n)
+
+	hls := methods.Horner(t, ls)
 
 	// Create plot
 	p := plot.New()
@@ -55,8 +60,18 @@ func main() {
 	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
 	p.Add(scatter) // Plot interpolated curve
 
+	lsa := make(plotter.XYs, res)
+	for i := range t {
+		lsa[i].X = t[i]
+		lsa[i].Y = hls[i]
+	}
+	lsa_line, _ := plotter.NewLine(lsa)
+	lsa_line.Width = vg.Points(7)
+	lsa_line.Color = color.RGBA{R: 0, G: 0, B: 255, A: 255}
+	p.Add(lsa_line)
+
 	newton := make(plotter.XYs, res)
-	for i, _ := range t {
+	for i := range t {
 		newton[i].X = t[i]
 		newton[i].Y = nv[i]
 	}
@@ -66,7 +81,7 @@ func main() {
 	p.Add(newton_line)
 
 	vander := make(plotter.XYs, res)
-	for i, _ := range t {
+	for i := range t {
 		vander[i].X = t[i]
 		vander[i].Y = hv[i]
 	}
@@ -76,14 +91,13 @@ func main() {
 	p.Add(vander_line)
 
 	lagrange := make(plotter.XYs, res)
-	for i, _ := range t {
+	for i := range t {
 		lagrange[i].X = t[i]
 		lagrange[i].Y = l[i]
 	}
 	lagrange_line, _ := plotter.NewLine(lagrange)
 	lagrange_line.Width = vg.Points(1)
 	lagrange_line.Color = color.RGBA{R: 0, G: 0, B: 255, A: 255}
-	p.Add(lagrange_line)
 
 	// Save to PNG
 	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")

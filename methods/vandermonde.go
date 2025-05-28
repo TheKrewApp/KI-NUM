@@ -13,10 +13,7 @@ func Vandermonde(x, y vector.Vector2) vector.Vector2 {
 	}
 	n := len(x)
 	A := matrix.NewMatrix(n)
-
-	for i := 0; i < n; i++ {
-		A[i][0] = 1
-	}
+	A.Fill(1)
 
 	for j := 1; j < n; j++ {
 		for i := 0; i < n; i++ {

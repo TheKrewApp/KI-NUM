@@ -15,6 +15,14 @@ func NewMatrix(s int) Matrix {
 	return x
 }
 
+func (m *Matrix) Fill(n float64) {
+	for i := 0; i < len(*m); i++ {
+		for k := 0; k < len((*m)[i]); k++ {
+			(*m)[i][k] = n
+		}
+	}
+}
+
 func (m Matrix) Bind(b vector.Vector2) Matrix {
 	if len(m) == 0 || len(m) != len(b) {
 		log.Err("dimension mismatch in Bind")
