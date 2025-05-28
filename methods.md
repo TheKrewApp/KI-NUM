@@ -3,7 +3,7 @@
 ## Table of Content
 0. [README](README.md)
 2. [Methods](methods.md)
-    - [Midpointrule](#midpointrule)
+    - [MidpointRule](#midpointrule)
     - [Gauss](#gauss)
     - [GaussPivot](#gausspivot)
     - [GaussLU](#gausslu)
@@ -17,7 +17,7 @@
     - [NewtonEvaluation](#newtonevaluation)
     - [Least Squares Approximation (LSA)](least-squares-approximation-lsa)
 
-## Midpointrule
+## MidpointRule
 
 estimate the value of an integral
 
@@ -33,7 +33,7 @@ func f(x float64) float64 {
     return math.Pow(x, 2) * math.Sin(x)
 }
 
-result := methods.Midpointrule(f, 0, math.Pi, 10000)
+result := methods.MidpointRule(f, 0, math.Pi, 10000)
 fmt.Println(result) // Output: ≈ 5.8696
 ```
 
@@ -50,7 +50,7 @@ fmt.Println(result) // Output: ≈ 5.8696
 
 ### Returns 
 
-`float64` - the estimated value of the definite integral of `f` over `[a, b]`
+`*float64` - the estimated value of the definite integral of `f` over `[a, b]`
 
 ---
 
@@ -695,4 +695,39 @@ fmt.Println(coef) // Output: [a0 a1 a2] (example: [0.5 1.2 -0.3])
 ### Plotting 
 
 To plot the resulting polynomial, use the coefficients with Horner for efficient evaluation at any set of X values.
+
+---
+
+## SimpsonRule
+
+Numerically approximates the definite integral of a function over a given interval using the composite Simpson’s rule. This method is highly accurate for smooth functions and polynomials up to degree three, provided the number of subintervals is even.
+
+```go
+import (
+    "math"
+    "num/methods"
+)
+
+func f(x float64) float64 {
+    return math.Pow(x, 2) * math.Sin(x)
+}
+
+result := methods.SimpsonRule(f, 0, math.Pi, 10000)
+fmt.Println(result) // Output: ≈ 5.8696
+```
+
+### Arguments
+
+`f -> f(x float64) float64` is integrated function
+
+`a -> float64` is lower limit of integration
+
+`b -> float64` is upper limit of integration
+
+`n -> int` is number of subintervals (must be even and >= 2)
+
+
+### Returns 
+
+`*float64` - the estimated value of the definite integral of `f` over `[a, b]`
 

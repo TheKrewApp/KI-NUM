@@ -11,24 +11,27 @@
 
 ## Numerical Integration
 
-- [Midpointrule](methods.md#Midpointrule)
+- [MidpointRule](methods.md#midpointrule)
+    - Use for a simple and fast estimate of definite integrals, especially when the function is smooth and you want a quick, reasonably accurate result. Works best for functions without sharp changes over the interval.
+- [SimpsonRule](methods.md#simpsonrule)
+    - Use for higher accuracy on smooth functions, especially polynomials up to degree three. Requires an even number of subintervals. Generally more accurate than the midpoint or trapezoidal rule for the same number of intervals.
 
 ## Linear Systems Solvers
  
-- [Gauss](methods.md#Gauss)
+- [Gauss](methods.md#gauss)
     - Use for small to medium-sized, well-conditioned linear systems where you don’t expect zeros or very small numbers on the diagonal. It’s a direct method (gives an exact solution in finite steps).
-- [GaussPivot](methods.md#GaussPivot)
+- [GaussPivot](methods.md#gausspivot)
     - Use when your system might have zeros or very small values on the diagonal, or if you want better numerical stability. Partial pivoting helps avoid division by small numbers and reduces rounding errors.
-- [GaussSeidel](methods.md#GaussSeidel)
+- [GaussSeidel](methods.md#saussseidel)
     - Use for large, sparse, or diagonally dominant systems. It’s an iterative method, so it’s good when you don’t need exact precision or when the system is too big for direct methods. Often converges faster than Jacobi.
-- [Jacobi](methods.md#Jacobi)
+- [Jacobi](methods.md#jacobi)
     - Use for large, sparse, or diagonally dominant systems, especially if you want a simple, parallelizable iterative method. It’s less efficient than Gauss-Seidel but easier to implement in parallel.
 
 ## Matrix Decomposition
 
-- [GaussLU](methods.md#GaussLU)
+- [GaussLU](methods.md#jausslu)
     - Use when you want to perform LU decomposition using Gaussian elimination and return a new matrix containing both L and U factors, leaving the original matrix unchanged. Good for functional-style code or when you need to preserve the input.
-- [LUDecompose](methods.md#LUDecompose)
+- [LUDecompose](methods.md#ludecompose)
     - Use when you want to decompose a matrix in-place for memory efficiency, especially in object-oriented code. This method modifies the original matrix to store the LU factors directly.
 
 ## Polynomial interpolation
@@ -42,11 +45,13 @@
 
 
 ## Polynomial Evaluation
+
 - [Horner](methods.md#horner)
     - Use for fast and numerically stable evaluation of polynomials in standard (power) form. Ideal when you have explicit coefficients for ( a_0 + a_1x + a_2x^2 + \ldots ).
 - [NewtonEvaluation](methods.md#newtonevaluation)
     - Use for efficient evaluation of polynomials in Newton’s form, especially when you have divided difference coefficients from Newton interpolation. Useful if you’re working with Newton’s method or need to add points incrementally.
 
 ## Polynomial Approximation
+
 - [Least Squares Approximation (LSA)](methods.md#least-squares-approximation-lsa)
     - Use when you want to fit a polynomial (or other function) to data that may not be exactly interpolatable, especially if you have noisy measurements or more data points than the degree of the polynomial. LSA finds the polynomial that minimizes the sum of squared differences between the data and the fit, making it ideal for trend estimation, data smoothing, or regression analysis. It does not guarantee the curve passes through all points, but provides the best overall fit in the least squares sense.

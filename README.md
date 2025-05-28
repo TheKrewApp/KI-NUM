@@ -20,6 +20,7 @@
     - [Horner](methods.md#horner)
     - [NewtonInterpolation](methods.md#newtoninterpolation)
     - [NewtonEvaluation](methods.md#newtonevaluation)
+    - [SimpsonRule](methods.md#simpsonrule)
 3. [Documents](#documents)
 
 
