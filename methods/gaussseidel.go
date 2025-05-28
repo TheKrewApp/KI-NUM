@@ -37,7 +37,7 @@ func GaussSeidel(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) ve
 		}
 		for _, v := range Ax {
 			if math.IsNaN(v) || math.IsInf(v, 0) {
-				log.Err("Nekonverguje...")
+				log.Err("Did not converge")
 				return nil
 			}
 		}
@@ -51,6 +51,6 @@ func GaussSeidel(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) ve
 			return x
 		}
 	}
-	log.Err("Nekonverguje...")
+	log.Err("Did not converge")
 	return nil
 }

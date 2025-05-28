@@ -7,6 +7,10 @@
     - [Matrix Decomposition](usecases.md#matrix-decomposition)
     - [Polynomial Interpolation](usecases.md#polynomial-interpolation)
     - [Polynomial Evaluation](usecases.md#polynomial_evaluation)
+    - [Polynomial Approximation](usecases.md#polynomial-approximation)
+    - [Root Finding](usecases.md#root-finding)
+    - [ODE Solvers](usecases.md#ode-solvers)
+    - [Nonlinear Regression](usecases.md#nonlinear-regression)
 2. [Methods](methods.md)
     - [Midpointrule](methods.md#midpointrule)
     - [Gauss](methods.md#gauss)
@@ -21,6 +25,9 @@
     - [NewtonInterpolation](methods.md#newtoninterpolation)
     - [NewtonEvaluation](methods.md#newtonevaluation)
     - [SimpsonRule](methods.md#simpsonrule)
+    - [Bisection](methods.md#bisection)
+    - [EulerStep](methods.md#eulerstep)
+    - [NonlinearFit](methods.md#nonlinearfit)
 3. [Documents](#documents)
 
 

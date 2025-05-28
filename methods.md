@@ -15,7 +15,10 @@
     - [Horner](#horner)
     - [NewtonInterpolation](#newtoninterpolation)
     - [NewtonEvaluation](#newtonevaluation)
-    - [Least Squares Approximation (LSA)](least-squares-approximation-lsa)
+    - [Least Squares Approximation (LSA)](#least-squares-approximation-lsa)
+    - [Bisection](#bisection)
+    - [EulerStep](#eulerstep)
+    - [NonlinearFit](#nonlinearfit)
 
 ## MidpointRule
 
@@ -730,4 +733,128 @@ fmt.Println(result) // Output: ≈ 5.8696
 ### Returns 
 
 `*float64` - the estimated value of the definite integral of `f` over `[a, b]`
+
+---
+
+## Bisection
+
+Finds a root of a continuous function ( f(x) ) in a given interval ([a, b]) using the bisection method. The function must have opposite signs at the endpoints (i.e., ( f(a) \cdot f(b) < 0 )). The method iteratively narrows the interval until the root is found within a specified tolerance.
+
+```go
+import (
+    "math"
+    "num/methods"
+)
+
+func f(x float64) float64 {
+    return x*x - 2 // Root at sqrt(2)
+}
+
+result := methods.Bisection(f, 0, 2, 1e-8, 100)
+if result == nil {
+    fmt.Println("No root found or did not converge.")
+} else {
+    fmt.Println(*result) // Output: ≈ 1.4142
+}```
+
+### Arguments
+
+`f func(x float64) float64` — function for which to find the root
+    
+`a float64` — lower bound of the interval
+
+`b float64` — upper bound of the interval
+
+`tol float64` — tolerance for the root (stopping criterion)
+
+`maxIter int` — maximum number of iterations
+
+### Returns 
+
+`*float64` — pointer to the estimated root of `f` in `[a, b]`; returns `nil` if no root is found or the method does not converge.
+
+---
+
+## EulerStep
+
+Numerically solves an ordinary differential equation (ODE) of the form ( y' = f(x, y) ) with a given initial value using the explicit Euler method. Returns the sequence of ( y ) values at each step.
+
+```go
+import (
+    "num/methods"
+)
+
+func f(x, y float64) float64 {
+    return y - x // Example: y' = y - x
+}
+
+ys := methods.EulerStep(f, 0, 1, 0.1, 10)
+if ys == nil {
+    fmt.Println("Error in EulerStep")
+} else {
+    fmt.Println(*ys) // Output: slice of y values at each step
+}
+```
+
+### Arguments
+
+`f func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
+
+`x0 float64` — initial value of ( x )
+
+`y0 float64` — initial value of ( y )
+
+`h float64` — step size
+
+`n int` — number of steps (must be >= 1)
+
+### Returns 
+
+`vector.Vector2` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
+
+---
+
+## NonlinearFit
+
+Fits a nonlinear model of the form ( a(p) = a_m \frac{b p}{1 + b p} ) to experimental data by minimizing the sum of squared errors between the model and the data. Uses a grid search over specified parameter ranges to find the best-fit parameters.
+
+```go
+import (
+    "num/methods"
+    "num/vector"
+)
+
+p := vector.Vector2{0.1, 0.2, 0.28, 0.41, 0.98, 1.39, 1.93, 2.75, 3.01, 3.51}
+a := vector.Vector2{0.089, 0.127, 0.144, 0.163, 0.189, 0.198, 0.206, 0.208, 0.209, 0.210}
+
+params := methods.NonlinearFit(p, a, 0.1, 0.3, 0.1, 2.0, 0.001, 0.001)
+if params == nil {
+    fmt.Println("Fit failed")
+} else {
+    fmt.Printf("Best am: %v, best b: %v\n", (*params)[0], (*params)[1])
+}
+```
+
+### Arguments
+
+`p vector.Vector2` — vector of independent variable values (e.g., pressure)
+
+`a vector.Vector2` — vector of dependent variable values (e.g., measured data)
+
+`amMin float64` — minimum value of parameter ( a_m ) to search
+
+`amMax float64` — maximum value of parameter ( a_m ) to search
+
+`bMin float64` — minimum value of parameter ( b ) to search
+
+`bMax float64` — maximum value of parameter ( b ) to search
+
+`amStep float64` — step size for ( a_m ) in the grid search
+
+`bStep float64` — step size for ( b ) in the grid search
+
+### Returns 
+
+`vector.Vector2` —  a slice containing the best-fit parameters ([a_m, b]); returns `nil` if the fit fails..
+
 
