@@ -1,7 +1,7 @@
 # KI-NUM
 
 ## Table of Content
-1. [Usecases](usecases.md)
+1. [**Usecases**](usecases.md)
     - [Numerical Integration](usecases.md#numerical-integration)
     - [Linear Systems Solvers](usecases.md#linear-systems-solvers)
     - [Matrix Decomposition](usecases.md#matrix-decomposition)
@@ -28,7 +28,7 @@
     - [Bisection](methods.md#bisection)
     - [EulerStep](methods.md#eulerstep)
     - [NonlinearFit](methods.md#nonlinearfit)
-3. [Documents](#documents)
+3. [**Documents**](#documents)
 
 ## Usage
 
