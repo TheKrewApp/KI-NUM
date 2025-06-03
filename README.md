@@ -25,6 +25,7 @@
     - [NewtonInterpolation](methods.md#newtoninterpolation)
     - [NewtonEvaluation](methods.md#newtonevaluation)
     - [SimpsonRule](methods.md#simpsonrule)
+    - [Least Squares Approximation (LSA)](#least-squares-approximation-lsa)
     - [Bisection](methods.md#bisection)
     - [EulerStep](methods.md#eulerstep)
     - [NonlinearFit](methods.md#nonlinearfit)
