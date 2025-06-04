@@ -58,6 +58,8 @@
  
 - [Least Squares Approximation (LSA)](methods.md#least-squares-approximation-lsa)  
     Use when you want to fit a polynomial (or other function) to data that may not be exactly interpolatable, especially if you have noisy measurements or more data points than the degree of the polynomial. LSA finds the polynomial that minimizes the sum of squared differences between the data and the fit, making it ideal for trend estimation, data smoothing, or regression analysis. It does not guarantee the curve passes through all points, but provides the best overall fit in the least squares sense.
+- [Least Squares Solver (LSS)](methods.md#lss)  
+    Use when you need to solve a general linear least squares problem \(A\vec{x} = \vec{y}\), not limited to polynomials. LSS finds the vector \(\vec{x}\) that minimizes the sum of squared residuals, making it suitable for fitting any linear model to data, including but not limited to polynomial regression, trend estimation, and overdetermined systems.
 - [NonlinearFit](methods.md#nonlinearfit)  
     Use when you need to fit a nonlinear model (such as \( a(p) = a_m \frac{b p}{1 + b p} \)) to experimental data. NonlinearFit minimizes the sum of squared errors between the model and the data, making it suitable for parameter estimation in nonlinear systems, curve fitting in physical sciences, and modeling real-world phenomena that cannot be captured by polynomials alone.
 

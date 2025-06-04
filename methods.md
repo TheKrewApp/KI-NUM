@@ -19,6 +19,7 @@
     - [Bisection](#bisection)
     - [EulerStep](#eulerstep)
     - [NonlinearFit](#nonlinearfit)
+    - [Least Squares Solution (LSS)](#least-squares-solution-lss)
 
 ## MidpointRule
 

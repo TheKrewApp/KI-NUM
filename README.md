@@ -29,6 +29,7 @@
     - [Bisection](methods.md#bisection)
     - [EulerStep](methods.md#eulerstep)
     - [NonlinearFit](methods.md#nonlinearfit)
+    - [Least Squares Solution (LSS)](methods.md#least-squares-solution-lss)
 3. [**Documents**](#documents)
 
 ## Usage
