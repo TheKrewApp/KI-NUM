@@ -759,15 +759,15 @@ if result == nil {
 
 ### Arguments
 
-`f func(x float64) float64` — function for which to find the root
+`f -> func(x float64) float64` — function for which to find the root
     
-`a float64` — lower bound of the interval
+`a -> float64` — lower bound of the interval
 
-`b float64` — upper bound of the interval
+`b -> float64` — upper bound of the interval
 
-`tol float64` — tolerance for the root (stopping criterion)
+`tol -> float64` — tolerance for the root (stopping criterion)
 
-`maxIter int` — maximum number of iterations
+`maxIter -> int` — maximum number of iterations
 
 ### Returns 
 
@@ -798,19 +798,19 @@ if ys == nil {
 
 ### Arguments
 
-`f func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
+`f -> func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
 
-`x0 float64` — initial value of ( x )
+`x0 -> float64` — initial value of ( x )
 
-`y0 float64` — initial value of ( y )
+`y0 -> float64` — initial value of ( y )
 
-`h float64` — step size
+`h  -> float64` — step size
 
-`n int` — number of steps (must be >= 1)
+`n -> int` — number of steps (must be >= 1)
 
 ### Returns 
 
-`vector.Vector2` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
+`Vector2 ([]float64)` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
 
 ---
 
@@ -837,19 +837,19 @@ if ys == nil {
 
 ### Arguments
 
-`f func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
+`f -> func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
 
-`x0 float64` — initial value of ( x )
+`x0 -> float64` — initial value of ( x )
 
-`y0 float64` — initial value of ( y )
+`y0 -> float64` — initial value of ( y )
 
-`h float64` — step size
+`h -> float64` — step size
 
-`n int` — number of steps (must be >= 1)
+`n -> int` — number of steps (must be >= 1)
 
 ### Returns 
 
-`vector.Vector2` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
+`Vector2 ([]float64)` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
 
 ---
 
@@ -876,24 +876,58 @@ if params == nil {
 
 ### Arguments
 
-`p vector.Vector2` — vector of independent variable values (e.g., pressure)
+`p -> Vector2 ([]float64)` — vector of independent variable values (e.g., pressure)
 
-`a vector.Vector2` — vector of dependent variable values (e.g., measured data)
+`a -> Vector2 ([]float64)` — vector of dependent variable values (e.g., measured data)
 
-`amMin float64` — minimum value of parameter ( a_m ) to search
+`amMin -> float64` — minimum value of parameter ( a_m ) to search
 
-`amMax float64` — maximum value of parameter ( a_m ) to search
+`amMax -> float64` — maximum value of parameter ( a_m ) to search
 
-`bMin float64` — minimum value of parameter ( b ) to search
+`bMin -> float64` — minimum value of parameter ( b ) to search
 
-`bMax float64` — maximum value of parameter ( b ) to search
+`bMax -> float64` — maximum value of parameter ( b ) to search
 
-`amStep float64` — step size for ( a_m ) in the grid search
+`amStep -> float64` — step size for ( a_m ) in the grid search
 
-`bStep float64` — step size for ( b ) in the grid search
+`bStep -> float64` — step size for ( b ) in the grid search
 
 ### Returns 
 
-`vector.Vector2` —  a slice containing the best-fit parameters ([a_m, b]); returns `nil` if the fit fails..
+`Vector2 ([]float64)` —  a slice containing the best-fit parameters ([a_m, b]); returns `nil` if the fit fails..
 
+---
+
+## Least Squares Solution (LSS)
+
+Solves the linear least squares problem for a system \(A\vec{x} = \vec{y}\), where \(A\) is a matrix and \(\vec{y}\) is a vector. Returns the vector \(\vec{x}\) that minimizes the sum of squared residuals \(\|A\vec{x} - \vec{y}\|^2\). Internally, forms and solves the normal equations using your existing linear solver.
+
+```go
+import (
+    "num/matrix"
+    "num/methods"
+    "num/vector"
+)
+
+A := matrix.NewMatrix(10)
+// ... fill A with your data ...
+y := vector.Vector2{ /* your data */ }
+
+x := methods.LSS(A, y)
+if x == nil {
+    fmt.Println("Least squares solution failed")
+} else {
+    fmt.Printf("Solution: %v\n", x)
+}
+```
+
+### Arguments
+
+`A -> Matrix ([][]float64)` — the coefficient matrix of the system (size (m \times n))
+
+`y -> Vector2 ([]float64)` — the right-hand side vector (length (m))
+
+### Returns
+
+`Vector2 ([]float64)` — the least squares solution vector (\vec{x}) (length (n)); returns nil if the solution fails.
 
