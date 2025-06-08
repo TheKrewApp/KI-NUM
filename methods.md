@@ -756,47 +756,8 @@ if result == nil {
     fmt.Println("No root found or did not converge.")
 } else {
     fmt.Println(*result) // Output: ≈ 1.4142
-}```
-
-### Arguments
-
-`f -> func(x float64) float64` — function for which to find the root
-    
-`a -> float64` — lower bound of the interval
-
-`b -> float64` — upper bound of the interval
-
-`tol -> float64` — tolerance for the root (stopping criterion)
-
-`maxIter -> int` — maximum number of iterations
-
-### Returns 
-
-`*float64` — pointer to the estimated root of `f` in `[a, b]`; returns `nil` if no root is found or the method does not converge.
-
----
-
-## EulerStep
-
-Numerically solves an ordinary differential equation (ODE) of the form ( y' = f(x, y) ) with a given initial value using the explicit Euler method. Returns the sequence of ( y ) values at each step.
-
-```go
-import (
-    "num/methods"
-)
-
-func f(x, y float64) float64 {
-    return y - x // Example: y' = y - x
-}
-
-ys := methods.EulerStep(f, 0, 1, 0.1, 10)
-if ys == nil {
-    fmt.Println("Error in EulerStep")
-} else {
-    fmt.Println(*ys) // Output: slice of y values at each step
 }
 ```
-
 ### Arguments
 
 `f -> func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
