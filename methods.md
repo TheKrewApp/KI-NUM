@@ -351,33 +351,18 @@ func main() {
 	l := methods.Lagrange(t, x, y)
 
 	// Create plot
-	p := plot.New()
-	p.Title.Text = "Polynomial Interpolation"
-	p.X.Label.Text = "x"
-	p.Y.Label.Text = "y"
+    g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
 
-	// Plot original data points
-	pts := make(plotter.XYs, len(x))
-	for i := range x {
-		pts[i].X = x[i]
-		pts[i].Y = y[i]
-	}
-	scatter, _ := plotter.NewScatter(pts)
-	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
-	p.Add(scatter) // Plot interpolated curve
-
-	lagrange := make(plotter.XYs, res)
-	for i, _ := range t {
-		lagrange[i].X = t[i]
-		lagrange[i].Y = l[i]
-	}
-	lagrange_line, _ := plotter.NewLine(lagrange)
-	lagrange_line.Width = vg.Points(1)
-	lagrange_line.Color = color.RGBA{R: 0, G: 0, B: 255, A: 255}
-	p.Add(lagrange_line)
+    // Add scatter plot for original data points
+    // Add.Scatter(Xaxis, YAxis, Resolution, Color)
+    g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
+    
+    // Add line plot for Lagrange interpolation
+    // Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
+    g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
 
 	// Save to PNG
-	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
+	g.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
 }
 ```
 ---
@@ -495,33 +480,18 @@ func main() {
 	hv := methods.Horner(t, v)
 
 	// Create plot
-	p := plot.New()
-	p.Title.Text = "Polynomial Interpolation"
-	p.X.Label.Text = "x"
-	p.Y.Label.Text = "y"
+    g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
 
-	// Plot original data points
-	pts := make(plotter.XYs, len(x))
-	for i := range x {
-		pts[i].X = x[i]
-		pts[i].Y = y[i]
-	}
-	scatter, _ := plotter.NewScatter(pts)
-	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
-	p.Add(scatter) // Plot interpolated curve
-
-	vander := make(plotter.XYs, res)
-	for i, _ := range t {
-		vander[i].X = t[i]
-		vander[i].Y = hv[i]
-	}
-	vander_line, _ := plotter.NewLine(vander)
-	vander_line.Width = vg.Points(2)
-	vander_line.Color = color.RGBA{R: 0, G: 255, B: 0, A: 255}
-	p.Add(vander_line)
+    // Add scatter plot for original data points
+    // Add.Scatter(Xaxis, YAxis, Resolution, Color)
+    g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
+    
+    // Add line plot for Lagrange interpolation
+    // Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
+    g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
 
 	// Save to PNG
-	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
+	g.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
 }
 ```
 
@@ -633,34 +603,19 @@ func main() {
 
 	nv := methods.NewtonEvaluation(t, x, n)
 
-	// Create plot
-	p := plot.New()
-	p.Title.Text = "Polynomial Interpolation"
-	p.X.Label.Text = "x"
-	p.Y.Label.Text = "y"
+    // Create plot
+    g := plotting.NewGraph("Newton Evaluation", "x", "y")
 
-	// Plot original data points
-	pts := make(plotter.XYs, len(x))
-	for i := range x {
-		pts[i].X = x[i]
-		pts[i].Y = y[i]
-	}
-	scatter, _ := plotter.NewScatter(pts)
-	scatter.GlyphStyle.Color = color.RGBA{R: 255, G: 0, B: 255, A: 255}
-	p.Add(scatter) // Plot interpolated curve
-
-	newton := make(plotter.XYs, res)
-	for i, _ := range t {
-		newton[i].X = t[i]
-		newton[i].Y = nv[i]
-	}
-	newton_line, _ := plotter.NewLine(newton)
-	newton_line.Width = vg.Points(2)
-	newton_line.Color = color.RGBA{R: 255, G: 0, B: 0, A: 255}
-	p.Add(newton_line)
+    // Add scatter plot for original data points
+    // Add.Scatter(Xaxis, YAxis, Resolution, Color)
+    g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
+    
+    // Add line plot for Newton interpolation
+    // Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
+    g.AddLine(t, nv, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 2)
 
 	// Save to PNG
-	p.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
+	g.Save(12*vg.Inch, 8*vg.Inch, "evaluation.png")
 }
 ```
 
