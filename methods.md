@@ -319,7 +319,6 @@ package main
 import (
 	"image/color"
 	"math"
-	"num/log"
 	"num/methods"
 	"num/vector"
 
@@ -329,8 +328,6 @@ import (
 )
 
 func main() {
-	log.LogLevel = 3
-
 	points := 10
 	res := 100
 
@@ -351,15 +348,15 @@ func main() {
 	l := methods.Lagrange(t, x, y)
 
 	// Create plot
-    g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
+    	g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
 
-    // Add scatter plot for original data points
-    // Add.Scatter(Xaxis, YAxis, Resolution, Color)
-    g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
+    	// Add scatter plot for original data points
+    	// Add.Scatter(Xaxis, YAxis, Resolution, Color)
+    	g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
     
-    // Add line plot for Lagrange interpolation
-    // Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
-    g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
+    	// Add line plot for Lagrange interpolation
+    	// Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
+    	g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
 
 	// Save to PNG
 	g.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
@@ -446,7 +443,6 @@ package main
 import (
 	"image/color"
 	"math"
-	"num/log"
 	"num/methods"
 	"num/vector"
 
@@ -456,8 +452,6 @@ import (
 )
 
 func main() {
-	log.LogLevel = 3
-
 	points := 10
 	res := 100
 
@@ -480,15 +474,15 @@ func main() {
 	hv := methods.Horner(t, v)
 
 	// Create plot
-    g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
+    	g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
 
-    // Add scatter plot for original data points
-    // Add.Scatter(Xaxis, YAxis, Resolution, Color)
-    g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
+    	// Add scatter plot for original data points
+    	// Add.Scatter(Xaxis, YAxis, Resolution, Color)
+    	g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
     
-    // Add line plot for Lagrange interpolation
-    // Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
-    g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
+    	// Add line plot for Lagrange interpolation
+    	// Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
+    	g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
 
 	// Save to PNG
 	g.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
@@ -570,7 +564,6 @@ package main
 import (
 	"image/color"
 	"math"
-	"num/log"
 	"num/methods"
 	"num/vector"
 
@@ -580,8 +573,6 @@ import (
 )
 
 func main() {
-	log.LogLevel = 3
-
 	points := 10
 	res := 100
 
@@ -603,16 +594,16 @@ func main() {
 
 	nv := methods.NewtonEvaluation(t, x, n)
 
-    // Create plot
-    g := plotting.NewGraph("Newton Evaluation", "x", "y")
+    	// Create plot
+    	g := plotting.NewGraph("Newton Evaluation", "x", "y")
 
-    // Add scatter plot for original data points
-    // Add.Scatter(Xaxis, YAxis, Resolution, Color)
-    g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
+    	// Add scatter plot for original data points
+    	// Add.Scatter(Xaxis, YAxis, Resolution, Color)
+    	g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
     
-    // Add line plot for Newton interpolation
-    // Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
-    g.AddLine(t, nv, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 2)
+    	// Add line plot for Newton interpolation
+    	// Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
+    	g.AddLine(t, nv, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 2)
 
 	// Save to PNG
 	g.Save(12*vg.Inch, 8*vg.Inch, "evaluation.png")
