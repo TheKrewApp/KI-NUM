@@ -1,15 +1,14 @@
 package tests
 
 import (
-	"fmt"
 	"image/color"
 	"math"
 	"num/matrix"
 	"num/methods"
+	"num/plotting"
 	"num/vector"
 
-	"gonum.org/v1/plot"
-	"gonum.org/v1/plot/plotter"
+	"github.com/kopytkg/golog"
 	"gonum.org/v1/plot/vg"
 )
 
@@ -30,7 +29,6 @@ func Main_18_02_2024() {
 	}
 
 	lss := methods.LSS(A, y)
-	fmt.Println(lss)
 
 	t := make(vector.Vector2, res)
 
@@ -39,23 +37,13 @@ func Main_18_02_2024() {
 	}
 
 	hv := methods.Horner(t, lss)
-
-	// Create plot
-	p := plot.New()
-	p.Title.Text = "Polynomial Interpolation"
-	p.X.Label.Text = "x"
-	p.Y.Label.Text = "y"
-
-	vander := make(plotter.XYs, res)
-	for i := range t {
-		vander[i].X = t[i]
-		vander[i].Y = hv[i]
-	}
-	vander_line, _ := plotter.NewLine(vander)
-	vander_line.Width = vg.Points(2)
-	vander_line.Color = color.RGBA{R: 0, G: 255, B: 0, A: 255}
-	p.Add(vander_line)
+	g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
+	g.AddLine(t, hv, res, color.RGBA{R: 255, G: 0, B: 0, A: 255}, 2)
 
 	// Save to PNG
-	p.Save(12*vg.Inch, 8*vg.Inch, "18_02_2024.png")
+	err := g.Save(12*vg.Inch, 8*vg.Inch, "18_02_2024.png")
+	if err != nil {
+		golog.Errorf("Error saving graph: %v", err)
+		return
+	}
 }
