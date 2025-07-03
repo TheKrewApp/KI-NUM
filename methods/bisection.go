@@ -2,14 +2,15 @@ package methods
 
 import (
 	"math"
-	"num/log"
+
+	"github.com/kopytkg/golog"
 )
 
 func Bisection(f func(float64) float64, a, b, tol float64, maxIter int) *float64 {
 	fa := f(a)
 	fb := f(b)
 	if fa*fb > 0 {
-		log.Err("No sign change, can't guarantee a root")
+		golog.Error("No sign change, can't guarantee a root")
 		return nil
 	}
 
@@ -30,6 +31,6 @@ func Bisection(f func(float64) float64, a, b, tol float64, maxIter int) *float64
 			fa = fc
 		}
 	}
-	log.Err("Did not converge")
+	golog.Error("Did not converge")
 	return nil
 }

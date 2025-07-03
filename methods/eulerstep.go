@@ -1,13 +1,14 @@
 package methods
 
 import (
-	"num/log"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 func EulerStep(f func(float64, float64) float64, x0, y0, h float64, n int) vector.Vector2 {
 	if n < 1 {
-		log.Err("Number of steps n must be >= 1.")
+		golog.Error("Number of steps n must be >= 1.")
 		return nil
 	}
 	ys := make(vector.Vector2, n+1)

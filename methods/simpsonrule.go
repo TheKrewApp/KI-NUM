@@ -1,10 +1,10 @@
 package methods
 
-import "num/log"
+import "github.com/kopytkg/golog"
 
 func SimpsonRule(f func(x float64) float64, a float64, b float64, n int) *float64 {
 	if n < 2 || n%2 != 0 {
-		log.Err("Unsupported value for n. Must be even and >= 2.")
+		golog.Error("Unsupported value for n. Must be even and >= 2.")
 		return nil
 	}
 	h := (b - a) / float64(n)

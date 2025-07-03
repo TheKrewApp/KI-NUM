@@ -2,7 +2,8 @@ package methods
 
 import (
 	"math"
-	"num/log"
+
+	"github.com/kopytkg/golog"
 )
 
 func TestF(x float64) float64 {
@@ -11,7 +12,7 @@ func TestF(x float64) float64 {
 
 func MidpointRule(f func(x float64) float64, a float64, b float64, n int) *float64 {
 	if n < 1 {
-		log.Err("Unsupported value for n. Must be n >= 1.")
+		golog.Error("Unsupported value for n. Must be n >= 1.")
 		return nil
 	}
 

@@ -1,13 +1,14 @@
 package methods
 
 import (
-	"num/log"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 func Lagrange(t, x, y vector.Vector2) vector.Vector2 {
 	if len(x) != len(y) {
-		log.Err("Mismatched lengths for x and y.")
+		golog.Error("Mismatched lengths for x and y.")
 		return nil
 	}
 
@@ -15,7 +16,7 @@ func Lagrange(t, x, y vector.Vector2) vector.Vector2 {
 	lt := len(t)
 
 	if ln == 0 || lt == 0 {
-		log.Err("Nil values are not supported.")
+		golog.Error("Nil values are not supported.")
 		return nil
 	}
 

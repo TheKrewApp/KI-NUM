@@ -1,22 +1,23 @@
 package methods
 
 import (
-	"num/log"
 	"num/matrix"
+
+	"github.com/kopytkg/golog"
 )
 
 func GaussLU(m matrix.Matrix) matrix.Matrix {
 	a := m.Copy()
 	n := len(a)
 	if n != len(a[0]) {
-		log.Err("Mismatched lenghts")
+		golog.Error("Mismatched lenghts")
 		return nil
 	}
 
 	for k := 0; k < n-1; k++ {
 
 		if a[k][k] == 0 {
-			log.Err("zero pivot encountered in GaussLU")
+			golog.Error("zero pivot encountered in GaussLU")
 			return nil
 		}
 

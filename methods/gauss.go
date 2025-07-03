@@ -1,20 +1,21 @@
 package methods
 
 import (
-	"num/log"
 	"num/matrix"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 func Gauss(a matrix.Matrix, b vector.Vector2) vector.Vector2 {
 	n := len(b)
 	if n != len(a) || n != len(a[0]) {
-		log.Err("Mismatched lenghts")
+		golog.Error("Mismatched lenghts")
 		return nil
 	}
 	ab := a.Bind(b)
 	if ab == nil {
-		log.Err("ab is nil in Bind")
+		golog.Error("ab is nil in Bind")
 		return nil
 	}
 

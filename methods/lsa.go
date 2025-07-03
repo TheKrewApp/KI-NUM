@@ -2,24 +2,25 @@ package methods
 
 import (
 	"math"
-	"num/log"
 	"num/matrix"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 func LSA(x, y vector.Vector2, n int) vector.Vector2 {
 	if len(x) == 0 || len(y) == 0 {
-		log.Err("Nil values are not supported.")
+		golog.Error("Nil values are not supported.")
 		return nil
 	}
 
 	if len(x) != len(y) {
-		log.Err("Mismatched lenghts of X and Y are not supported.")
+		golog.Error("Mismatched lenghts of X and Y are not supported.")
 		return nil
 	}
 
 	if n <= 0 {
-		log.Err("Unsupported values has been found in n.")
+		golog.Error("Unsupported values has been found in n.")
 		return nil
 	}
 

@@ -1,13 +1,14 @@
 package methods
 
 import (
-	"num/log"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 func Horner(t, coefs vector.Vector2) vector.Vector2 {
 	if len(t) == 0 || len(coefs) == 0 {
-		log.Err("Nil values are not supported.")
+		golog.Error("Nil values are not supported.")
 		return nil
 	}
 

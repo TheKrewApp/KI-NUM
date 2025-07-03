@@ -1,13 +1,14 @@
 package methods
 
 import (
-	"num/log"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 func NewtonInterpolation(x, y vector.Vector2) vector.Vector2 {
 	if len(x) == 0 || len(y) == 0 {
-		log.Err("Nil values are not supported.")
+		golog.Error("Nil values are not supported.")
 		return nil
 	}
 	n := len(x)

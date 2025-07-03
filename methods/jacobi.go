@@ -2,15 +2,16 @@ package methods
 
 import (
 	"math"
-	"num/log"
 	"num/matrix"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 func Jacobi(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) vector.Vector2 {
 	n := len(a)
 	if n != len(a) || n != len(a[0]) {
-		log.Err("Mismatched lenghts")
+		golog.Error("Mismatched lenghts")
 		return nil
 	}
 	x := make(vector.Vector2, n)
@@ -27,12 +28,12 @@ func Jacobi(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) vector.
 
 		Ax := matrix.MulVec(a, x0)
 		if Ax == nil {
-			log.Err("Ax is nil in MulVec")
+			golog.Error("Ax is nil in MulVec")
 			return nil
 		}
 		for _, v := range Ax {
 			if math.IsNaN(v) || math.IsInf(v, 0) {
-				log.Err("Did not converge")
+				golog.Error("Did not converge")
 				return nil
 			}
 		}
@@ -47,6 +48,6 @@ func Jacobi(a matrix.Matrix, b vector.Vector2, maxIter int, tol float64) vector.
 		}
 
 	}
-	log.Err("Did not converge")
+	golog.Error("Did not converge")
 	return nil
 }

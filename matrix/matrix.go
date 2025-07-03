@@ -1,8 +1,9 @@
 package matrix
 
 import (
-	"num/log"
 	"num/vector"
+
+	"github.com/kopytkg/golog"
 )
 
 type Matrix [][]float64
@@ -17,7 +18,7 @@ func NewMatrix(s int) Matrix {
 
 func Mul(A, B Matrix) Matrix {
 	if len(A) == 0 || len(B) == 0 || len(A[0]) != len(B) {
-		log.Err("dimension mismatch in Mul")
+		golog.Error("dimension mismatch in Mul")
 		return nil
 	}
 	rows := len(A)
@@ -40,7 +41,7 @@ func MulVec(A Matrix, v vector.Vector2) vector.Vector2 {
 	lA := len(A)
 	lv := len(v)
 	if lA == 0 || len(A[0]) != lv {
-		log.Err("dimension mismatch in MulVec")
+		golog.Error("dimension mismatch in MulVec")
 		return nil
 	}
 	Av := make(vector.Vector2, lA)
@@ -86,7 +87,7 @@ func (m *Matrix) Fill(n float64) {
 
 func (m Matrix) Bind(b vector.Vector2) Matrix {
 	if len(m) == 0 || len(m) != len(b) {
-		log.Err("dimension mismatch in Bind")
+		golog.Error("dimension mismatch in Bind")
 		return nil
 	}
 	n := len(b)
