@@ -32,40 +32,122 @@
     - [Least Squares Solution (LSS)](methods.md#least-squares-solution-lss)
 3. [**Documents**](#documents)
 
-## Usage
+## Quick Guide: How to Choose Numerical Methods
 
-### How to Identify Which Method to Use
-1. Numerical Integration
-    - **Task**: Compute a definite integral (area under a curve).
-    - **Methods**: MidpointRule, SimpsonRule, TrapezoidalRule
-    - **Clues**: You see an integral sign, e.g. (\int_a^b f(x) dx).
+This guide helps you quickly recognize which numerical method to use for typical computational and exam problems. It summarizes the main clues and recommended routines from the KI-NUM toolkit.
 
-2. Root-Finding
-   - **Task**: Find where a function equals zero or where two curves intersect.
-   - **Methods**: Bisection, Newton, Secant
-   - **Clues**: You see “find ( x ) such that ( f(x) = 0 )” or “intersection”.
+---
 
-3. Solving Linear Systems
-   - **Task**: Solve ( A\vec{x} = \vec{b} ) for ( \vec{x} ).
-   - **Methods**: Gauss, GaussPivot, Jacobi, GaussSeidel, LSS
-   - **Clues**: You see a system of equations or a matrix equation. Use LSS if any cell on diagonal is 0.
+### 1. Numerical Integration
 
-4. ODE Solving
-   - **Task**: Solve ( y'(x) = f(x, y) ) with initial/boundary conditions.
-   - **Methods**: EulerStep, RungeKutta
-   - **Clues**: You see a differential equation, e.g. ( y'(x) = ... ).
+**Clues:**  
+- Integral sign (∫), area under a curve, estimate a definite integral, analyze error vs. n.
 
-5. Interpolation
-   - **Task**: Find a function that passes through all given data points.
-   - **Methods**: Lagrange, NewtonInterpolation, Vandermonde
-   - **Clues**: “Interpolate”, “find a polynomial through these points”.
+**Examples:**  
+- “Compute ∫₁² (1/x) dx using Newton-Cotes, plot error.”
 
-6. Approximation/Regression
-   - **Task**: Find a function that best fits data (not necessarily passing through all points).
-   - **Methods**: LSA (for polynomials), NonlinearFit (for nonlinear models)
-   - **Clues**: “Best fit”, “approximate”, “regression”, “least squares”.
+**Recommended Methods:**  
+- `SimpsonRule`
+- `MidpointRule`
+- `TrapezoidalRule`
 
+---
 
+### 2. Solving Linear Systems (Ax = b)
+
+**Clues:**  
+- Matrix equation Ax = b, "solve for x", matrix entries defined by integrals.
+
+**Examples:**  
+- “Solve Ax = b where A_ij = ∫₀¹ t^{i+j-2} dt.”
+
+**Recommended Methods:**  
+- `Gauss`
+- `GaussPivot`
+- `GaussSeidel`
+- `Jacobi`
+
+---
+
+### 3. Interpolation
+
+**Clues:**  
+- "Find a polynomial through all data points", "interpolate", curve must pass through all given points.
+
+**Examples:**  
+- “Fit a polynomial exactly through given data, plot result.”
+
+**Recommended Methods:**  
+- `Lagrange`
+- `NewtonInterpolation`
+- `Vandermonde`
+
+---
+
+### 4. Approximation / Regression / Least Squares
+
+**Clues:**  
+- “Best fit”, “approximate”, “regression”, “trend”, “minimize sum of squared errors”, noisy data.
+
+**Examples:**  
+- “Fit a polynomial of degree 2 to experimental data.”
+
+**Recommended Methods:**  
+- `LSA` (Least Squares Approximation)
+- `LSS` (Least Squares Solution)
+
+---
+
+### 5. Nonlinear Fit / Parameter Estimation
+
+**Clues:**  
+- “Fit a nonlinear model”, e.g. a(p) = am * bp / (1+bp), “estimate model parameters”.
+
+**Examples:**  
+- “Fit a(p) model to data, estimate am and b.”
+
+**Recommended Methods:**  
+- `NonlinearFit`
+
+---
+
+### 6. Root Finding
+
+**Clues:**  
+- “Find where f(x)=0”, “find intersection”, “where do two curves cross”.
+
+**Examples:**  
+- “Find x such that f(x) = 0”, or intersection of two fitted curves.
+
+**Recommended Methods:**  
+- `Bisection`
+- (Newton/Secant if implemented)
+
+---
+
+### 7. Practical Decision Table
+
+| Problem Type         | Keywords / Signs                   | Use These Methods         |
+|----------------------|------------------------------------|--------------------------|
+| Definite Integral    | ∫, area under curve, “estimate”   | SimpsonRule, MidpointRule, TrapezoidalRule |
+| Linear System        | Ax = b, solve for x               | Gauss, GaussPivot, GaussSeidel, Jacobi     |
+| Interpolation        | through all points, “interpolate” | Lagrange, NewtonInterpolation, Vandermonde |
+| Approximation/Trend  | “Best fit”, regression, trend     | LSA, LSS                 |
+| Nonlinear Fit        | Model with parameters, a(p), etc. | NonlinearFit             |
+| Root/Intersection    | f(x)=0, intersection, “crosses”   | Bisection                |
+
+---
+
+### 8. Quick Decision Flow
+
+- **Exact fit through all points?** → Use Interpolation methods.
+- **Best fit/trend (not exact)?** → Use Regression/Approximation.
+- **System of equations?** → Use Linear Solvers.
+- **Integral/area under curve?** → Use Numerical Integration.
+- **Root/intersection/zero?** → Use Root Finding.
+- **Estimate parameters in a nonlinear formula?** → Use NonlinearFit.
+
+---
 
 ## Documents
 
