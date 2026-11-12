@@ -1,23 +1,17 @@
-import logging
+from itertools import accumulate, repeat
+from operator import mul
 
-import matrix
-from vector import Vector2
+from matrix import Matrix
+from vector import Vector
 
-from .gausspivot import GaussPivot
-
-log = logging.getLogger("num")
+from .gausspivot import gauss_pivot
 
 
-def Vandermonde(x: Vector2, y: Vector2):
-    if len(x) == 0 or len(y) == 0:
-        log.error("Nil values are not supported.")
-        return None
+def vandermonde(x: Vector, y: Vector) -> Vector:
+    """Coefficients (lowest degree first) of the polynomial through (x, y)."""
+    if not x or not y:
+        raise ValueError("empty input is not supported")
+
     n = len(x)
-    A = matrix.NewMatrix(n)
-    A.Fill(1)
-
-    for j in range(1, n):
-        for i in range(n):
-            A[i][j] = A[i][j - 1] * x[i]
-
-    return GaussPivot(A, y)
+    a = Matrix(list(accumulate(repeat(xi, n - 1), mul, initial=1.0)) for xi in x)
+    return gauss_pivot(a, y)

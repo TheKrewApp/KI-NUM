@@ -1,123 +1,75 @@
-import logging
+from __future__ import annotations
 
-from vector import Vector2, fdiv
-
-log = logging.getLogger("num")
+from vector import Vector
 
 
 class Matrix(list):
-    """Matrix is a list of rows (each row a list of floats)."""
+    """A matrix stored as a list of rows (each row a list of floats)."""
 
-    # ---------------------------------------------
-    #   Class Methods
-    # ---------------------------------------------
+    @classmethod
+    def zeros(cls, rows: int, cols: int | None = None) -> Matrix:
+        cols = rows if cols is None else cols
+        return cls([0.0] * cols for _ in range(rows))
 
-    def Fill(self, n: float) -> None:
-        for i in range(len(self)):
-            for k in range(len(self[i])):
-                self[i][k] = n
+    @property
+    def shape(self) -> tuple[int, int]:
+        return len(self), len(self[0]) if self else 0
 
-    def Bind(self, b):
-        if len(self) == 0 or len(self) != len(b):
-            log.error("dimension mismatch in Bind")
-            return None
-        return Matrix([list(self[i]) + [b[i]] for i in range(len(b))])
+    def fill(self, value: float) -> None:
+        for row in self:
+            row[:] = [value] * len(row)
 
-    def LowerTri(self) -> "Matrix":
+    def bind(self, b: Vector) -> Matrix:
+        """Return the augmented matrix [A | b]."""
+        if not self or len(self) != len(b):
+            raise ValueError("dimension mismatch in bind")
+        return Matrix([*row, bi] for row, bi in zip(self, b))
+
+    def lower_tri(self) -> Matrix:
+        """Unit lower triangular part (ones on the diagonal)."""
         n = len(self)
-        L = Matrix()
-        for i in range(n):
-            row = [0.0] * n
-            for j in range(n):
-                if i > j:
-                    row[j] = self[i][j]  # below diagonal
-                elif i == j:
-                    row[j] = 1  # diagonal
-                else:
-                    row[j] = 0  # above diagonal
-            L.append(row)
-        return L
+        return Matrix(
+            [self[i][j] if i > j else float(i == j) for j in range(n)]
+            for i in range(n)
+        )
 
-    def UpperTri(self) -> "Matrix":
+    def upper_tri(self) -> Matrix:
+        """Upper triangular part (including the diagonal)."""
         n = len(self)
-        U = Matrix()
-        for i in range(n):
-            row = [0.0] * n
-            for j in range(n):
-                if i <= j:
-                    row[j] = self[i][j]  # on or above diagonal
-                else:
-                    row[j] = 0  # below diagonal
-            U.append(row)
-        return U
+        return Matrix(
+            [self[i][j] if i <= j else 0.0 for j in range(n)] for i in range(n)
+        )
 
-    def LUDecompose(self) -> None:
+    def lu_decompose(self) -> None:
+        """In-place LU decomposition (L below the diagonal, U on and above it)."""
         n = len(self)
         for k in range(n):
             for i in range(k + 1, n):
-                x = fdiv(self[i][k], self[k][k])
+                x = self[i][k] / self[k][k]
                 for j in range(k, n):
                     self[i][j], self[i][k] = self[i][j] - x * self[k][j], x
 
-    def FromLU(self) -> None:
-        L = self.LowerTri()
-        U = self.UpperTri()
-        n = len(self)
-        for i in range(n):
-            for j in range(n):
-                s = 0.0
-                for k in range(n):
-                    s += L[i][k] * U[k][j]
-                self[i][j] = s
+    def from_lu(self) -> None:
+        """In-place reconstruction of A from a matrix holding the LU factors."""
+        product = mul(self.lower_tri(), self.upper_tri())
+        for row, new_row in zip(self, product):
+            row[:] = new_row
 
-    def Copy(self) -> "Matrix":
-        return Matrix([list(row) for row in self])
+    def copy(self) -> Matrix:
+        return Matrix(list(row) for row in self)
 
 
-def NewMatrix(s: int) -> Matrix:
-    return Matrix([[0.0] * s for _ in range(s)])
+def mul(a: Matrix, b: Matrix) -> Matrix:
+    if not a or not b or len(a[0]) != len(b):
+        raise ValueError("dimension mismatch in mul")
+    return Matrix([sum(x * y for x, y in zip(row, col)) for col in zip(*b)] for row in a)
 
 
-def Mul(A, B):
-    if len(A) == 0 or len(B) == 0 or len(A[0]) != len(B):
-        log.error("dimension mismatch in Mul")
-        return None
-    rows = len(A)
-    cols = len(B[0])
-    inner = len(B)
-    C = NewMatrix(rows)
-    # NOTE: like the Go version, C is rows x rows (square)
-    for i in range(rows):
-        for j in range(cols):
-            s = 0.0
-            for k in range(inner):
-                s += A[i][k] * B[k][j]
-            C[i][j] = s
-    return C
+def mul_vec(a: Matrix, v: Vector) -> Vector:
+    if not a or len(a[0]) != len(v):
+        raise ValueError("dimension mismatch in mul_vec")
+    return [sum(x * y for x, y in zip(row, v)) for row in a]
 
 
-def MulVec(A, v):
-    lA = len(A)
-    lv = len(v)
-    if lA == 0 or len(A[0]) != lv:
-        log.error("dimension mismatch in MulVec")
-        return None
-    Av = Vector2([0.0] * lA)
-    for i in range(lA):
-        s = 0.0
-        for j in range(lv):
-            s += A[i][j] * v[j]
-        Av[i] = s
-    return Av
-
-
-def Transpose(A):
-    if len(A) == 0:
-        return Matrix()
-    rows = len(A)
-    cols = len(A[0])
-    T = NewMatrix(cols)
-    for i in range(rows):
-        for j in range(cols):
-            T[j][i] = A[i][j]
-    return T
+def transpose(a: Matrix) -> Matrix:
+    return Matrix(list(col) for col in zip(*a))

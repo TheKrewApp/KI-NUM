@@ -1,29 +1,29 @@
 import math
+from typing import Iterator
 
-from vector import Vector2, fdiv
+from vector import Vector
 
 
-def NonlinearFit(p: Vector2, a: Vector2, amMin, amMax, bMin, bMax, amStep, bStep):
-    """NonlinearFit fits the model a(p) = am * b * p / (1 + b * p)
-    to the data (p, a) by minimizing the sum of squared errors.
-    Returns the best (am, b) as a list: [am, b]."""
-    bestErr = math.inf
-    bestAm = 0.0
-    bestB = 0.0
+def _frange(start: float, stop: float, step: float) -> Iterator[float]:
+    value = start
+    while value <= stop:
+        yield value
+        value += step
 
-    am = amMin
-    while am <= amMax:
-        b = bMin
-        while b <= bMax:
-            err = 0.0
-            for i in range(len(p)):
-                model = fdiv(am * b * p[i], 1 + b * p[i])
-                diff = a[i] - model
-                err += diff * diff
-            if err < bestErr:
-                bestErr = err
-                bestAm = am
-                bestB = b
-            b += bStep
-        am += amStep
-    return Vector2([bestAm, bestB])
+
+def nonlinear_fit(
+    p: Vector, a: Vector,
+    am_min: float, am_max: float, b_min: float, b_max: float,
+    am_step: float, b_step: float,
+) -> Vector:
+    """Fit a(p) = am * b * p / (1 + b * p) by grid search minimizing the squared error.
+    Returns [am, b]."""
+    best_err = math.inf
+    best = [0.0, 0.0]
+
+    for am in _frange(am_min, am_max, am_step):
+        for b in _frange(b_min, b_max, b_step):
+            err = sum((ai - am * b * pi / (1 + b * pi)) ** 2 for pi, ai in zip(p, a))
+            if err < best_err:
+                best_err, best = err, [am, b]
+    return best

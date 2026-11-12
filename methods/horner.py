@@ -1,19 +1,15 @@
-import logging
-
-from vector import Vector2
-
-log = logging.getLogger("num")
+from vector import Vector
 
 
-def Horner(t: Vector2, coefs: Vector2):
-    if len(t) == 0 or len(coefs) == 0:
-        log.error("Nil values are not supported.")
-        return None
+def horner(t: Vector, coefs: Vector) -> Vector:
+    """Evaluate the polynomial with coefficients `coefs` (lowest degree first) at each t."""
+    if not t or not coefs:
+        raise ValueError("empty input is not supported")
 
-    res = Vector2([0.0] * len(t))
-    for i in range(len(t)):
-        acc = coefs[-1]
-        for j in range(len(coefs) - 2, -1, -1):
-            acc = acc * t[i] + coefs[j]
-        res[i] = acc
-    return res
+    def evaluate(x: float) -> float:
+        acc = 0.0
+        for c in reversed(coefs):
+            acc = acc * x + c
+        return acc
+
+    return [evaluate(x) for x in t]

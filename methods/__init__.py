@@ -1,24 +1,24 @@
-from .bisection import Bisection
-from .eulerstep import EulerStep
-from .gauss import Gauss
-from .gausslu import GaussLU
-from .gausspivot import GaussPivot
-from .gaussseidel import GaussSeidel
-from .horner import Horner
-from .jacobi import Jacobi
-from .lagrange import Lagrange
-from .lsa import LSA
-from .lss import LSS
-from .midpointrule import MidpointRule, TestF
-from .newtonevaluation import NewtonEvaluation
-from .newtoninterpolation import NewtonInterpolation
-from .nonlinearregression import NonlinearFit
-from .simpsonrule import SimpsonRule
-from .vandermonde import Vandermonde
+from .bisection import bisection
+from .eulerstep import euler_step
+from .gauss import gauss
+from .gausslu import gauss_lu
+from .gausspivot import gauss_pivot
+from .gaussseidel import gauss_seidel
+from .horner import horner
+from .jacobi import jacobi
+from .lagrange import lagrange
+from .lsa import lsa
+from .lss import lss
+from .midpointrule import midpoint_rule, test_f
+from .newtonevaluation import newton_evaluation
+from .newtoninterpolation import newton_interpolation
+from .nonlinearregression import nonlinear_fit
+from .simpsonrule import simpson_rule
+from .vandermonde import vandermonde
 
 __all__ = [
-    "Bisection", "EulerStep", "Gauss", "GaussLU", "GaussPivot", "GaussSeidel",
-    "Horner", "Jacobi", "Lagrange", "LSA", "LSS", "MidpointRule", "TestF",
-    "NewtonEvaluation", "NewtonInterpolation", "NonlinearFit", "SimpsonRule",
-    "Vandermonde",
+    "bisection", "euler_step", "gauss", "gauss_lu", "gauss_pivot",
+    "gauss_seidel", "horner", "jacobi", "lagrange", "lsa", "lss",
+    "midpoint_rule", "test_f", "newton_evaluation", "newton_interpolation",
+    "nonlinear_fit", "simpson_rule", "vandermonde",
 ]

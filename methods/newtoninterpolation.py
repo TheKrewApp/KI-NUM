@@ -1,19 +1,16 @@
-import logging
-
-from vector import Vector2, fdiv
-
-log = logging.getLogger("num")
+from vector import Vector
 
 
-def NewtonInterpolation(x: Vector2, y: Vector2):
-    if len(x) == 0 or len(y) == 0:
-        log.error("Nil values are not supported.")
-        return None
+def newton_interpolation(x: Vector, y: Vector) -> Vector:
+    """Divided-difference coefficients of the Newton interpolating polynomial."""
+    if not x or not y:
+        raise ValueError("empty input is not supported")
+    if len(x) != len(y):
+        raise ValueError("mismatched lengths for x and y")
+
     n = len(x)
-    coef = Vector2(y[:n]) + Vector2([0.0] * max(0, n - len(y)))
-
+    coef = list(y)
     for i in range(1, n):
         for j in range(n - 1, i - 1, -1):
-            coef[j] = fdiv(coef[j] - coef[j - 1], x[j] - x[j - i])
-
+            coef[j] = (coef[j] - coef[j - 1]) / (x[j] - x[j - i])
     return coef

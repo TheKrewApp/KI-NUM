@@ -1,3 +1,3 @@
-from .matrix import Matrix, NewMatrix, Mul, MulVec, Transpose
+from .matrix import Matrix, mul, mul_vec, transpose
 
-__all__ = ["Matrix", "NewMatrix", "Mul", "MulVec", "Transpose"]
+__all__ = ["Matrix", "mul", "mul_vec", "transpose"]

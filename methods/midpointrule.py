@@ -1,20 +1,14 @@
-import logging
 import math
-
-log = logging.getLogger("num")
-
-
-def TestF(x: float) -> float:
-    return math.pow(x, 2) * math.sin(x)
+from typing import Callable
 
 
-def MidpointRule(f, a: float, b: float, n: int):
+def test_f(x: float) -> float:
+    return x**2 * math.sin(x)
+
+
+def midpoint_rule(f: Callable[[float], float], a: float, b: float, n: int) -> float:
     if n < 1:
-        log.error("Unsupported value for n. Must be n >= 1.")
-        return None
+        raise ValueError("n must be >= 1")
 
-    h = (b - a) / float(n)
-    s = 0.0
-    for i in range(1, n + 1):
-        s += f(a + (h * float(i)) - (h / 2))
-    return h * s
+    h = (b - a) / n
+    return h * sum(f(a + h * i - h / 2) for i in range(1, n + 1))

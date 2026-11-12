@@ -1,38 +1,18 @@
-import logging
-import math
+from matrix import Matrix
+from vector import Vector
 
-import matrix
-from vector import Vector2
-
-from .gausspivot import GaussPivot
-
-log = logging.getLogger("num")
+from .gausspivot import gauss_pivot
 
 
-def LSA(x: Vector2, y: Vector2, n: int):
-    if len(x) == 0 or len(y) == 0:
-        log.error("Nil values are not supported.")
-        return None
-
+def lsa(x: Vector, y: Vector, n: int) -> Vector:
+    """Least squares polynomial with n coefficients (a0 ... a_{n-1})."""
+    if not x or not y:
+        raise ValueError("empty input is not supported")
     if len(x) != len(y):
-        log.error("Mismatched lenghts of X and Y are not supported.")
-        return None
-
+        raise ValueError("mismatched lengths of x and y are not supported")
     if n <= 0:
-        log.error("Unsupported values has been found in n.")
-        return None
+        raise ValueError("n must be positive")
 
-    A = matrix.NewMatrix(n)
-    b = Vector2([0.0] * n)
-
-    for i in range(n):
-        for j in range(n):
-            s = 0.0
-            for k in range(len(x)):
-                s += math.pow(x[k], float(i + j))
-            A[i][j] = s
-        s = 0.0
-        for k in range(len(x)):
-            s += y[k] * math.pow(x[k], float(i))
-        b[i] = s
-    return GaussPivot(A, b)
+    a = Matrix([sum(xk ** (i + j) for xk in x) for j in range(n)] for i in range(n))
+    b = [sum(yk * xk**i for xk, yk in zip(x, y)) for i in range(n)]
+    return gauss_pivot(a, b)

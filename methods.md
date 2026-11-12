@@ -21,40 +21,38 @@
     - [NonlinearFit](#nonlinearfit)
     - [Least Squares Solution (LSS)](#least-squares-solution-lss)
 
+Function names are `snake_case` (e.g. `GaussPivot` -> `gauss_pivot`). Invalid input raises `ValueError`; iterative methods raise `RuntimeError` when they do not converge.
+
 ## MidpointRule
 
 estimate the value of an integral
 
+```python
+import math
 
+import methods
 
-```go
-import (
-    "math"
-    "num/methods"
-)
+def f(x):
+    return math.pow(x, 2) * math.sin(x)
 
-func f(x float64) float64 {
-    return math.Pow(x, 2) * math.Sin(x)
-}
-
-result := methods.MidpointRule(f, 0, math.Pi, 10000)
-fmt.Println(result) // Output: ≈ 5.8696
+result = methods.midpoint_rule(f, 0, math.pi, 10000)
+print(result)  # Output: ≈ 5.8696
 ```
 
 ### Arguments
 
-`f -> f(x float64) float64` is integrated function
+`f -> f(x: float) -> float` is integrated function
 
-`a -> float64` is lower limit of integration
+`a -> float` is lower limit of integration
 
-`b -> float64` is upper limit of integration
+`b -> float` is upper limit of integration
 
 `n -> int` is number of subintervals (n > 0)
 
 
 ### Returns 
 
-`*float64` - the estimated value of the definite integral of `f` over `[a, b]`
+`float` - the estimated value of the definite integral of `f` over `[a, b]`; raises `ValueError` if `n < 1`
 
 ---
 
@@ -62,102 +60,94 @@ fmt.Println(result) // Output: ≈ 5.8696
 
 Solve a system of linear equations (Ax = b) using Gaussian elimination.
 
-```go
-import (
-    "num/matrix"
-    "num/vector"
-    "num/methods"
-)
+```python
+import methods
+from matrix import Matrix
+from vector import Vector
 
-A := matrix.Matrix{
-    {2, 1, -1},
-    {-3, -1, 2},
-    {-2, 1, 2},
-}
-b := vector.Vector2{8, -11, -3}
+A = Matrix([
+    [2, 1, -1],
+    [-3, -1, 2],
+    [-2, 1, 2],
+])
+b = [8, -11, -3]
 
-x := methods.Gauss(A, b)
-fmt.Println(x) // Output: [2 3 -1]
+x = methods.gauss(A, b)
+print(x)  # Output: [2.0, 3.0, -1.0] (up to rounding)
 ```
 
 ### Arguments
 
-`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`A -> Matrix (list[list[float]])` is coefficient matrix (A)
 
-`b -> Vector2 ([]float64)` is right-hand side vector (b)
+`b -> Vector (list[float])` is right-hand side vector (b)
 
 ### Returns 
 
-`Vector2 ([]float64)` - the solution vector `x` to the linear system `Ax = b`.
+`Vector (list[float])` - the solution vector `x` to the linear system `Ax = b`.
 
 ---
 
 ## GaussPivot
 
-Like `Gauss`, but uses partial pivoting for better numerical stability.
+Like `gauss`, but uses partial pivoting for better numerical stability.
 
-```go
-import (
-    "num/matrix"
-    "num/vector"
-    "num/methods"
-)
+```python
+import methods
+from matrix import Matrix
+from vector import Vector
 
-A := matrix.Matrix{
-    {2, 1, -1},
-    {-3, -1, 2},
-    {-2, 1, 2},
-}
-b := vector.Vector2{8, -11, -3}
+A = Matrix([
+    [2, 1, -1],
+    [-3, -1, 2],
+    [-2, 1, 2],
+])
+b = [8, -11, -3]
 
-x := methods.GaussPivot(A, b)
-fmt.Println(x) // Output: [2 3 -1]
+x = methods.gauss_pivot(A, b)
+print(x)  # Output: [2.0, 3.0, -1.0] (up to rounding)
 ```
 
 ### Arguments
 
-`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`A -> Matrix (list[list[float]])` is coefficient matrix (A)
 
-`b -> Vector2 ([]float64)` is right-hand side vector (b)
+`b -> Vector (list[float])` is right-hand side vector (b)
 
 
 ### Returns 
 
-`Vector2 ([]float64)` — the solution vector `x` to the linear system `Ax = b`, using partial pivoting.
+`Vector (list[float])` — the solution vector `x` to the linear system `Ax = b`, using partial pivoting.
 
 ---
 
 ## GaussLU
 
-Performs LU decomposition of matrix (A) (factorizes (A = LU)).
+Performs LU decomposition of matrix (A) (factorizes (A = LU)). The input matrix is copied, not modified.
 
-```go
-import (
-    "num/matrix"
-    "num/vector"
-    "num/methods"
-)
+```python
+import methods
+from matrix import Matrix
 
-A := matrix.Matrix{
-    {2, 1, -1},
-    {-3, -1, 2},
-    {-2, 1, 2},
-}
-b := vector.Vector2{8, -11, -3}
+A = Matrix([
+    [2, 1, -1],
+    [-3, -1, 2],
+    [-2, 1, 2],
+])
 
-LU := methods.GaussLU(A)
-// A.FromLU mutates original Matrix
-LU.FromLU()
-fmt.Println(LU) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
+LU = methods.gauss_lu(A)
+# LU.from_lu() mutates the LU matrix back into A
+LU.from_lu()
+print(LU)  # Output: [[2, 1, -1], [-3, -1, 2], [-2, 1, 2]] (up to rounding)
 ```
 
 ### Arguments
 
-`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`A -> Matrix (list[list[float]])` is coefficient matrix (A)
 
 ### Returns 
 
-`Matrix ([][]float64)` — the LU-decomposed matrix (combined L and U factors).
+`Matrix (list[list[float]])` — the LU-decomposed matrix (combined L and U factors).
 
 ---
 
@@ -165,40 +155,38 @@ fmt.Println(LU) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
 
 Solves a system of linear equations (Ax = b) using the Gauss-Seidel iterative method.
 
-```go
-import (
-	"num/matrix"
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from matrix import Matrix
+from vector import Vector
 
-A := matrix.Matrix{
-	{4, 1, 2},
-	{1, 3, 1},
-	{0, 1, 5},
-}
-b := vector.Vector2{4, 5, 6}
+A = Matrix([
+    [4, 1, 2],
+    [1, 3, 1],
+    [0, 1, 5],
+])
+b = [4, 5, 6]
 
-maxIter := 100000000
-tol := 0.000000000001
+max_iter = 100_000_000
+tol = 1e-12
 
-x := methods.GaussSeidel(a, b, maxIter, tol)
-fmt.Println(x) // Output: [0.2075471698113207 1.2830188679245282 0.9433962264150944] 
+x = methods.gauss_seidel(A, b, max_iter, tol)
+print(x)  # Output: [0.2075471698113207, 1.2830188679245282, 0.9433962264150944]
 ```
 
 ### Arguments
 
-`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`A -> Matrix (list[list[float]])` is coefficient matrix (A)
 
-`b -> Vector2 ([]float64)` is right-hand side vector (b)
+`b -> Vector (list[float])` is right-hand side vector (b)
 
-`maxIter -> int` is limit for iterations to stop endless loop
+`max_iter -> int` is limit for iterations to stop endless loop
 
-`tol -> float64` is tolerance limit for output calculation
+`tol -> float` is tolerance limit for output calculation
 
 ### Returns 
 
-`Vector2 ([]float64)` — the approximate solution vector `x` to the linear system `Ax = b`.
+`Vector (list[float])` — the approximate solution vector `x` to the linear system `Ax = b`.
 
 ---
 
@@ -206,161 +194,127 @@ fmt.Println(x) // Output: [0.2075471698113207 1.2830188679245282 0.9433962264150
 
 Solves a system of linear equations (Ax = b) using the Jacobi iterative method.
 
-```go
-import (
-	"num/matrix"
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from matrix import Matrix
+from vector import Vector
 
-A := matrix.Matrix{
-	{4, 1, 2},
-	{1, 3, 1},
-	{0, 1, 5},
-}
-b := vector.Vector2{4, 5, 6}
+A = Matrix([
+    [4, 1, 2],
+    [1, 3, 1],
+    [0, 1, 5],
+])
+b = [4, 5, 6]
 
-maxIter := 100000000
-tol := 0.000000000001
+max_iter = 100_000_000
+tol = 1e-12
 
-x := methods.Jacobi(a, b, maxIter, tol)
-fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.9433962264150944]
+x = methods.jacobi(A, b, max_iter, tol)
+print(x)  # Output: [0.20754716981132082, 1.2830188679245282, 0.9433962264150944]
 ```
 
 ### Arguments
 
-`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`A -> Matrix (list[list[float]])` is coefficient matrix (A)
 
-`b -> Vector2 ([]float64)` is right-hand side vector (b)
+`b -> Vector (list[float])` is right-hand side vector (b)
 
-`maxIter -> int` is limit for iterations to stop endless loop
+`max_iter -> int` is limit for iterations to stop endless loop
 
-`tol -> float64` is tolerance limit for output calculation
+`tol -> float` is tolerance limit for output calculation
 
 ### Returns 
 
-`Vector2 ([]float64)` — the approximate solution vector `x` to the linear system `Ax = b`.
+`Vector (list[float])` — the approximate solution vector `x` to the linear system `Ax = b`.
 
 ---
 
 ## LUDecompose
 
-Performs LU decomposition of matrix (A) (factorizes (A = LU)).
+Performs LU decomposition of matrix (A) (factorizes (A = LU)) in place.
 
-```go
-import (
-    "num/matrix"
-    "num/vector"
-)
+```python
+from matrix import Matrix
 
-A := matrix.Matrix{
-    {2, 1, -1},
-    {-3, -1, 2},
-    {-2, 1, 2},
-}
+A = Matrix([
+    [2, 1, -1],
+    [-3, -1, 2],
+    [-2, 1, 2],
+])
 
-// A.LUDecompose mutates original Matrix
-A.LUDecompose()
-// A.FromLU mutates original Matrix
-A.FromLU()
-fmt.Println(A) // Output: [[2, 1, -1],[-3, -1, 2],[-2, 1, 2]]
+# A.lu_decompose() mutates original Matrix
+A.lu_decompose()
+# A.from_lu() mutates original Matrix
+A.from_lu()
+print(A)  # Output: [[2, 1, -1], [-3, -1, 2], [-2, 1, 2]] (up to rounding)
 ```
 
 ### Returns 
 
-`(mutates Matrix in place)` — the original matrix is overwritten with its LU decomposition.
+`None` (mutates the matrix in place) — the original matrix is overwritten with its LU decomposition.
 
 --- 
 
 ## Lagrange 
 
-Constructs the unique interpolating polynomial that passes through a given set of points using the Lagrange basis formula.
+Constructs the unique interpolating polynomial that passes through a given set of points using the Lagrange basis formula, and evaluates it at the points `t`.
 
-```go
-import (
-	"num/matrix"
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from vector import Vector
 
-A := matrix.Matrix{
-	{4, 1, 2},
-	{1, 3, 1},
-	{0, 1, 5},
-}
-b := vector.Vector2{4, 5, 6}
+x = [0, 1, 2]
+y = [1, 2, 0]
+t = [0, 0.5, 1, 1.5, 2]
 
-maxIter := 100000000
-tol := 0.000000000001
-
-x := methods.Jacobi(a, b, maxIter, tol)
-fmt.Println(x) // Output: [0.20754716981132082 1.2830188679245282 0.9433962264150944]
+values = methods.lagrange(t, x, y)
+print(values)  # Output: [1.0, 1.875, 2.0, 1.375, 0.0]
 ```
 
 ### Arguments
 
-`A -> Matrix ([][]float64)` is coefficient matrix (A)
+`t -> Vector (list[float])` is vector of points on (X)-axis at which to evaluate the polynomial
 
-`b -> Vector2 ([]float64)` is right-hand side vector (b)
+`x -> Vector (list[float])` is vector of data points on the (X)-axis
 
-`maxIter -> int` is limit for iterations to stop endless loop
-
-`tol -> float64` is tolerance limit for output calculation
+`y -> Vector (list[float])` is vector of data points on the (Y)-axis
 
 ### Returns 
 
-`Vector2 ([]float64)` — the interpolated values at each point in `t`.
+`Vector (list[float])` — the interpolated values at each point in `t`.
 
 ### Plotting
 
-```go
-package main
+```python
+import math
 
-import (
-	"image/color"
-	"math"
-	"num/methods"
-	"num/vector"
+import methods
+import plotting
+from vector import Vector
 
-	"gonum.org/v1/plot"
-	"gonum.org/v1/plot/plotter"
-	"gonum.org/v1/plot/vg"
-)
+points = 10
+res = 100
 
-func main() {
-	points := 10
-	res := 100
+x = [float(i) for i in range(points)]
+y = [math.cos(v) for v in x]
 
-	x := make(vector.Vector2, points)
-	y := make(vector.Vector2, points)
+t = [i * (points - 1) / (res - 1) for i in range(res)]
 
-	for i := 0; i < points; i++ {
-		x[i] = float64(i)
-		y[i] = math.Cos(x[i])
-	}
+l = methods.lagrange(t, x, y)
 
-	t := make(vector.Vector2, res)
+# Create plot
+g = plotting.Graph("Polynomial Interpolation", "x", "y")
 
-	for i := 0; i < res; i++ {
-		t[i] = float64(i) * float64(points-1) / float64(res-1)
-	}
+# Add scatter plot for original data points
+# add_scatter(x, y, color)
+g.add_scatter(x, y, color="tab:purple")
 
-	l := methods.Lagrange(t, x, y)
+# Add line plot for the interpolation
+# add_line(x, y, color, width)
+g.add_line(t, l, color="tab:blue", width=1)
 
-	// Create plot
-    	g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
-
-    	// Add scatter plot for original data points
-    	// Add.Scatter(Xaxis, YAxis, Resolution, Color)
-    	g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
-    
-    	// Add line plot for Lagrange interpolation
-    	// Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
-    	g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
-
-	// Save to PNG
-	g.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
-}
+# Save to PNG (filename, width, height in inches)
+g.save("interpolation.png", 12, 8)
 ```
 ---
 
@@ -368,31 +322,27 @@ func main() {
 
 Finds the coefficients of the interpolating polynomial that passes through a set of points by solving a linear system with the Vandermonde matrix.
 
-```go
-import (
-	"num/matrix"
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from vector import Vector
 
+x = [1, 2, 3, 4, 5, 6]
+y = [5, 5.1, 5.2, 5, 4.5, 4.2]
 
-x := vector.Vector2{1, 2, 3, 4, 5, 6}
-y := vector.Vector2{5, 5.1, 5.2, 5, 4.5, 4.2}
+v = methods.vandermonde(x, y)
 
-v := methods.Vandermonde(x,y)
-
-fmt.Println(v) // Output: [5.30000000000001 -0.6183333333333527 0.3625000000000129 -0.03333333333333737 -0.012499999999999413 0.0016666666666666347]
+print(v)  # Output: [5.30000000000001, -0.6183333333333527, 0.3625000000000129, -0.03333333333333737, -0.012499999999999413, 0.0016666666666666347]
 ```
 
 ### Arguments
 
-`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+`x -> Vector (list[float])` is vector of data points on the (X)-axis
 
-`y -> Vector2 ([]float64)` is vector of data points on the (Y)-axis
+`y -> Vector (list[float])` is vector of data points on the (Y)-axis
 
 ### Returns 
 
-`Vector2 ([]float64)` — the coefficients of the interpolating polynomial (from lowest to highest degree).
+`Vector (list[float])` — the coefficients of the interpolating polynomial (from lowest to highest degree).
 
 ### Plotting
 
@@ -404,89 +354,63 @@ To plot the resulting polynomial, use the coefficients with Horner for efficient
 
 Efficiently evaluates a polynomial at one or more points using Horner’s method.
 
-```go
-import (
-	"num/matrix"
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from vector import Vector
 
+x = [1, 2, 3, 4, 5, 6]
+y = [5, 5.1, 5.2, 5, 4.5, 4.2]
 
-x := vector.Vector2{1, 2, 3, 4, 5, 6}
-y := vector.Vector2{5, 5.1, 5.2, 5, 4.5, 4.2}
+v = methods.vandermonde(x, y)
 
-v := methods.Vandermonde(x,y)
+h = methods.horner(x, v)
 
-fmt.Println(v) // Output: [5.30000000000001 -0.6183333333333527 0.3625000000000129 -0.03333333333333737 -0.012499999999999413 0.0016666666666666347]
-
-h := methods.Horner(x, v)
-
-fmt.Println(h) // Output: [5 5.1 5.2 5 4.5 4.2] 
-
+print(h)  # Output: [5.0, 5.1, 5.2, 5.0, 4.5, 4.2] (up to rounding)
 ```
 
 ### Arguments
 
-`t -> Vector2 ([]float64)` is vector of points on (X)-axis at which to evaluate the polynomial
+`t -> Vector (list[float])` is vector of points on (X)-axis at which to evaluate the polynomial
 
-`coefs -> Vector2 ([]float64)` is vector of coefficients of the polynomial (from lowest to highest degree)
+`coefs -> Vector (list[float])` is vector of coefficients of the polynomial (from lowest to highest degree)
 
 ### Returns 
 
-`Vector2 ([]float64)` — the polynomial (Y-axis) values at each point on (X)-axis
+`Vector (list[float])` — the polynomial (Y-axis) values at each point on (X)-axis
 
 ### Plotting
 
-```go
-package main
+```python
+import math
 
-import (
-	"image/color"
-	"math"
-	"num/methods"
-	"num/vector"
+import methods
+import plotting
+from vector import Vector
 
-	"gonum.org/v1/plot"
-	"gonum.org/v1/plot/plotter"
-	"gonum.org/v1/plot/vg"
-)
+points = 10
+res = 100
 
-func main() {
-	points := 10
-	res := 100
+x = [float(i) for i in range(points)]
+y = [math.cos(v) for v in x]
 
-	x := make(vector.Vector2, points)
-	y := make(vector.Vector2, points)
+t = [i * (points - 1) / (res - 1) for i in range(res)]
 
-	for i := 0; i < points; i++ {
-		x[i] = float64(i)
-		y[i] = math.Cos(x[i])
-	}
+v = methods.vandermonde(x, y)
+hv = methods.horner(t, v)
 
-	t := make(vector.Vector2, res)
+# Create plot
+g = plotting.Graph("Polynomial Interpolation", "x", "y")
 
-	for i := 0; i < res; i++ {
-		t[i] = float64(i) * float64(points-1) / float64(res-1)
-	}
+# Add scatter plot for original data points
+# add_scatter(x, y, color)
+g.add_scatter(x, y, color="tab:purple")
 
-	v := methods.Vandermonde(x, y)
+# Add line plot for the interpolation
+# add_line(x, y, color, width)
+g.add_line(t, hv, color="tab:blue", width=1)
 
-	hv := methods.Horner(t, v)
-
-	// Create plot
-    	g := plotting.NewGraph("Polynomial Interpolation", "x", "y")
-
-    	// Add scatter plot for original data points
-    	// Add.Scatter(Xaxis, YAxis, Resolution, Color)
-    	g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
-    
-    	// Add line plot for Lagrange interpolation
-    	// Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
-    	g.AddLine(t, l, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 1)
-
-	// Save to PNG
-	g.Save(12*vg.Inch, 8*vg.Inch, "interpolation.png")
-}
+# Save to PNG (filename, width, height in inches)
+g.save("interpolation.png", 12, 8)
 ```
 
 ---
@@ -495,29 +419,27 @@ func main() {
 
 Computes the coefficients (divided differences) for the Newton interpolating polynomial that passes through a given set of points.
 
-```go
-import (
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from vector import Vector
 
-x := vector.Vector2{0, 1, 2}
-y := vector.Vector2{1, 2, 0}
+x = [0, 1, 2]
+y = [1, 2, 0]
 
-coef := methods.NewtonInterpolation(x, y)
-fmt.Println(coef) // Output: [1 1 -2]
+coef = methods.newton_interpolation(x, y)
+print(coef)  # Output: [1, 1.0, -1.5]
 ```
 
 ### Arguments
 
-`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+`x -> Vector (list[float])` is vector of data points on the (X)-axis
 
-`y -> Vector2 ([]float64)` is vector of data points on the (Y)-axis
+`y -> Vector (list[float])` is vector of data points on the (Y)-axis
 
 
 ### Returns 
 
-`Vector2 ([]float64)` — the Newton polynomial coefficients (divided differences).
+`Vector (list[float])` — the Newton polynomial coefficients (divided differences).
 
 ### Plotting
 
@@ -530,84 +452,63 @@ To plot the resulting polynomial, use the coefficients with NewtonEvaluation for
 
 Evaluates the Newton interpolating polynomial (using the coefficients from NewtonInterpolation) at given points.
 
-```go
-import (
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from vector import Vector
 
-x := vector.Vector2{0, 1, 2}
-coef := vector.Vector2{1, 1, -2}
-t := vector.Vector2{0, 0.5, 1, 1.5, 2}
+x = [0, 1, 2]
+coef = [1, 1, -1.5]
+t = [0, 0.5, 1, 1.5, 2]
 
-values := methods.NewtonEvaluation(t, x, coef)
-fmt.Println(values) // Output: [1 1.375 2 1.375 0]
+values = methods.newton_evaluation(t, x, coef)
+print(values)  # Output: [1.0, 1.375, 2.0, 1.875, 0.0]
 ```
 
 ### Arguments
 
-`t -> Vector2 ([]float64)` is vector of points on (X)-axis at which to evaluate the polynomial
+`t -> Vector (list[float])` is vector of points on (X)-axis at which to evaluate the polynomial
 
-`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+`x -> Vector (list[float])` is vector of data points on the (X)-axis
 
-`coefs -> Vector2 ([]float64)` is vector of coefficients of the polynomial (from lowest to highest degree)
+`coefs -> Vector (list[float])` is vector of coefficients of the polynomial (from lowest to highest degree)
 
 ### Returns 
 
-`Vector2 ([]float64)` — the interpolated values at each point in `t`.
+`Vector (list[float])` — the interpolated values at each point in `t`.
 
 ### Plotting
 
-```go
-package main
+```python
+import math
 
-import (
-	"image/color"
-	"math"
-	"num/methods"
-	"num/vector"
+import methods
+import plotting
+from vector import Vector
 
-	"gonum.org/v1/plot"
-	"gonum.org/v1/plot/plotter"
-	"gonum.org/v1/plot/vg"
-)
+points = 10
+res = 100
 
-func main() {
-	points := 10
-	res := 100
+x = [float(i) for i in range(points)]
+y = [math.cos(v) for v in x]
 
-	x := make(vector.Vector2, points)
-	y := make(vector.Vector2, points)
+t = [i * (points - 1) / (res - 1) for i in range(res)]
 
-	for i := 0; i < points; i++ {
-		x[i] = float64(i)
-		y[i] = math.Cos(x[i])
-	}
+n = methods.newton_interpolation(x, y)
+nv = methods.newton_evaluation(t, x, n)
 
-	t := make(vector.Vector2, res)
+# Create plot
+g = plotting.Graph("Newton Evaluation", "x", "y")
 
-	for i := 0; i < res; i++ {
-		t[i] = float64(i) * float64(points-1) / float64(res-1)
-	}
+# Add scatter plot for original data points
+# add_scatter(x, y, color)
+g.add_scatter(x, y, color="tab:purple")
 
-	n := methods.NewtonInterpolation(x, y)
+# Add line plot for the interpolation
+# add_line(x, y, color, width)
+g.add_line(t, nv, color="tab:blue", width=1)
 
-	nv := methods.NewtonEvaluation(t, x, n)
-
-    	// Create plot
-    	g := plotting.NewGraph("Newton Evaluation", "x", "y")
-
-    	// Add scatter plot for original data points
-    	// Add.Scatter(Xaxis, YAxis, Resolution, Color)
-    	g.AddScatter(x, y, res, color.RGBA{R: 255, G: 0, B: 255, A: 255})
-    
-    	// Add line plot for Newton interpolation
-    	// Add.Line(Xaxis, YAxis, Resolution, Color, LineWidth)
-    	g.AddLine(t, nv, res, color.RGBA{R: 0, G: 0, B: 255, A: 255}, 2)
-
-	// Save to PNG
-	g.Save(12*vg.Inch, 8*vg.Inch, "evaluation.png")
-}
+# Save to PNG (filename, width, height in inches)
+g.save("evaluation.png", 12, 8)
 ```
 
 ---
@@ -615,32 +516,30 @@ func main() {
 ## Least Squares Approximation (LSA)
 Computes the coefficients of the polynomial of specified degree that best fits a set of data points in the least squares sense. The resulting polynomial minimizes the sum of squared differences between the data points and the polynomial values.
 
-```go
-import (
-	"num/methods"
-	"num/vector"
-)
+```python
+import methods
+from vector import Vector
 
-x := vector.Vector2{0, 1, 2, 3}
-y := vector.Vector2{1, 2, 0, 4}
+x = [0, 1, 2, 3]
+y = [1, 2, 0, 4]
 
-degree := 2
-coef := methods.LSA(x, y, degree)
-fmt.Println(coef) // Output: [a0 a1 a2] (example: [0.5 1.2 -0.3])
+n = 2  # number of coefficients (a0, a1)
+coef = methods.lsa(x, y, n)
+print(coef)  # Output: ≈ [0.7, 0.7]
 ```
 
 ### Arguments
 
-`x -> Vector2 ([]float64)` is vector of data points on the (X)-axis
+`x -> Vector (list[float])` is vector of data points on the (X)-axis
 
-`y -> Vector2 ([]float64)` is vector of data points on the (Y)-axis
+`y -> Vector (list[float])` is vector of data points on the (Y)-axis
 
-`degree -> int` is the degree of the approximating polynomial
+`n -> int` is the number of coefficients of the approximating polynomial (degree + 1)
 
 
 ### Returns 
 
-`Vector2 ([]float64)` — the coefficients of the least squares polynomial, ordered from constant term up (a₀, a₁, ..., aₙ).
+`Vector (list[float])` — the coefficients of the least squares polynomial, ordered from constant term up (a₀, a₁, ..., aₙ₋₁).
 
 ### Plotting 
 
@@ -652,34 +551,32 @@ To plot the resulting polynomial, use the coefficients with Horner for efficient
 
 Numerically approximates the definite integral of a function over a given interval using the composite Simpson’s rule. This method is highly accurate for smooth functions and polynomials up to degree three, provided the number of subintervals is even.
 
-```go
-import (
-    "math"
-    "num/methods"
-)
+```python
+import math
 
-func f(x float64) float64 {
-    return math.Pow(x, 2) * math.Sin(x)
-}
+import methods
 
-result := methods.SimpsonRule(f, 0, math.Pi, 10000)
-fmt.Println(result) // Output: ≈ 5.8696
+def f(x):
+    return math.pow(x, 2) * math.sin(x)
+
+result = methods.simpson_rule(f, 0, math.pi, 10000)
+print(result)  # Output: ≈ 5.8696
 ```
 
 ### Arguments
 
-`f -> f(x float64) float64` is integrated function
+`f -> f(x: float) -> float` is integrated function
 
-`a -> float64` is lower limit of integration
+`a -> float` is lower limit of integration
 
-`b -> float64` is upper limit of integration
+`b -> float` is upper limit of integration
 
 `n -> int` is number of subintervals (must be even and >= 2)
 
 
 ### Returns 
 
-`*float64` - the estimated value of the definite integral of `f` over `[a, b]`
+`float` - the estimated value of the definite integral of `f` over `[a, b]`
 
 ---
 
@@ -687,38 +584,32 @@ fmt.Println(result) // Output: ≈ 5.8696
 
 Finds a root of a continuous function ( f(x) ) in a given interval ([a, b]) using the bisection method. The function must have opposite signs at the endpoints (i.e., ( f(a) \cdot f(b) < 0 )). The method iteratively narrows the interval until the root is found within a specified tolerance.
 
-```go
-import (
-    "math"
-    "num/methods"
-)
+```python
+import methods
 
-func f(x float64) float64 {
-    return x*x - 2 // Root at sqrt(2)
-}
+def f(x):
+    return x * x - 2  # Root at sqrt(2)
 
-result := methods.Bisection(f, 0, 2, 1e-8, 100)
-if result == nil {
-    fmt.Println("No root found or did not converge.")
-} else {
-    fmt.Println(*result) // Output: ≈ 1.4142
-}
+try:
+    print(methods.bisection(f, 0, 2, 1e-8, 100))  # Output: ≈ 1.4142
+except (ValueError, RuntimeError) as e:
+    print(f"No root found: {e}")
 ```
 ### Arguments
 
-`f -> func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
+`f -> f(x: float) -> float` — the function whose root is searched
 
-`x0 -> float64` — initial value of ( x )
+`a -> float` — left end of the interval
 
-`y0 -> float64` — initial value of ( y )
+`b -> float` — right end of the interval
 
-`h  -> float64` — step size
+`tol -> float` — tolerance
 
-`n -> int` — number of steps (must be >= 1)
+`max_iter -> int` — maximum number of iterations
 
 ### Returns 
 
-`Vector2 ([]float64)` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
+`float` — the approximate root. Raises `ValueError` if there is no sign change and `RuntimeError` if it does not converge.
 
 ---
 
@@ -726,38 +617,31 @@ if result == nil {
 
 Numerically solves an ordinary differential equation (ODE) of the form ( y' = f(x, y) ) with a given initial value using the explicit Euler method. Returns the sequence of ( y ) values at each step.
 
-```go
-import (
-    "num/methods"
-)
+```python
+import methods
 
-func f(x, y float64) float64 {
-    return y - x // Example: y' = y - x
-}
+def f(x, y):
+    return y - x  # Example: y' = y - x
 
-ys := methods.EulerStep(f, 0, 1, 0.1, 10)
-if ys == nil {
-    fmt.Println("Error in EulerStep")
-} else {
-    fmt.Println(*ys) // Output: slice of y values at each step
-}
+ys = methods.euler_step(f, 0, 1, 0.1, 10)
+print(ys)  # Output: list of y values at each step
 ```
 
 ### Arguments
 
-`f -> func(x, y float64) float64` — right-hand side of the ODE ( y' = f(x, y) )
+`f -> f(x: float, y: float) -> float` — right-hand side of the ODE ( y' = f(x, y) )
 
-`x0 -> float64` — initial value of ( x )
+`x0 -> float` — initial value of ( x )
 
-`y0 -> float64` — initial value of ( y )
+`y0 -> float` — initial value of ( y )
 
-`h -> float64` — step size
+`h -> float` — step size
 
 `n -> int` — number of steps (must be >= 1)
 
 ### Returns 
 
-`Vector2 ([]float64)` — a slice of ( y ) values at each step (length n+1); returns `nil` if input is invalid.
+`Vector (list[float])` — a list of ( y ) values at each step (length n+1); raises `ValueError` if input is invalid.
 
 ---
 
@@ -765,77 +649,67 @@ if ys == nil {
 
 Fits a nonlinear model of the form ( a(p) = a_m \frac{b p}{1 + b p} ) to experimental data by minimizing the sum of squared errors between the model and the data. Uses a grid search over specified parameter ranges to find the best-fit parameters.
 
-```go
-import (
-    "num/methods"
-    "num/vector"
-)
+```python
+import methods
+from vector import Vector
 
-p := vector.Vector2{0.1, 0.2, 0.28, 0.41, 0.98, 1.39, 1.93, 2.75, 3.01, 3.51}
-a := vector.Vector2{0.089, 0.127, 0.144, 0.163, 0.189, 0.198, 0.206, 0.208, 0.209, 0.210}
+p = [0.1, 0.2, 0.28, 0.41, 0.98, 1.39, 1.93, 2.75, 3.01, 3.51]
+a = [0.089, 0.127, 0.144, 0.163, 0.189, 0.198, 0.206, 0.208, 0.209, 0.210]
 
-params := methods.NonlinearFit(p, a, 0.1, 0.3, 0.1, 2.0, 0.001, 0.001)
-if params == nil {
-    fmt.Println("Fit failed")
-} else {
-    fmt.Printf("Best am: %v, best b: %v\n", (*params)[0], (*params)[1])
-}
+params = methods.nonlinear_fit(p, a, 0.1, 0.3, 0.1, 2.0, 0.001, 0.001)
+print(f"Best am: {params[0]}, best b: {params[1]}")
 ```
 
 ### Arguments
 
-`p -> Vector2 ([]float64)` — vector of independent variable values (e.g., pressure)
+`p -> Vector (list[float])` — vector of independent variable values (e.g., pressure)
 
-`a -> Vector2 ([]float64)` — vector of dependent variable values (e.g., measured data)
+`a -> Vector (list[float])` — vector of dependent variable values (e.g., measured data)
 
-`amMin -> float64` — minimum value of parameter ( a_m ) to search
+`am_min -> float` — minimum value of parameter ( a_m ) to search
 
-`amMax -> float64` — maximum value of parameter ( a_m ) to search
+`am_max -> float` — maximum value of parameter ( a_m ) to search
 
-`bMin -> float64` — minimum value of parameter ( b ) to search
+`b_min -> float` — minimum value of parameter ( b ) to search
 
-`bMax -> float64` — maximum value of parameter ( b ) to search
+`b_max -> float` — maximum value of parameter ( b ) to search
 
-`amStep -> float64` — step size for ( a_m ) in the grid search
+`am_step -> float` — step size for ( a_m ) in the grid search
 
-`bStep -> float64` — step size for ( b ) in the grid search
+`b_step -> float` — step size for ( b ) in the grid search
 
 ### Returns 
 
-`Vector2 ([]float64)` —  a slice containing the best-fit parameters ([a_m, b]); returns `nil` if the fit fails..
+`Vector (list[float])` —  a list containing the best-fit parameters ([a_m, b]).
 
 ---
 
 ## Least Squares Solution (LSS)
 
-Solves the linear least squares problem for a system \(A\vec{x} = \vec{y}\), where \(A\) is a matrix and \(\vec{y}\) is a vector. Returns the vector \(\vec{x}\) that minimizes the sum of squared residuals \(\|A\vec{x} - \vec{y}\|^2\). Internally, forms and solves the normal equations using your existing linear solver.
+Solves the linear least squares problem for a system \(A\vec{x} = \vec{y}\), where \(A\) is a matrix and \(\vec{y}\) is a vector. Returns the vector \(\vec{x}\) that minimizes the sum of squared residuals \(\|A\vec{x} - \vec{y}\|^2\). Internally, forms and solves the normal equations using `gauss_pivot`.
 
-```go
-import (
-    "num/matrix"
-    "num/methods"
-    "num/vector"
-)
+```python
+import methods
+from matrix import Matrix
+from vector import Vector
 
-A := matrix.NewMatrix(10)
-// ... fill A with your data ...
-y := vector.Vector2{ /* your data */ }
+A = Matrix([
+    [1, 2],
+    [1, 3],
+    [1, 4],
+])
+y = [1, 2, 2]
 
-x := methods.LSS(A, y)
-if x == nil {
-    fmt.Println("Least squares solution failed")
-} else {
-    fmt.Printf("Solution: %v\n", x)
-}
+x = methods.lss(A, y)
+print(f"Solution: {x}")  # Output: Solution: [0.1666..., 0.5]
 ```
 
 ### Arguments
 
-`A -> Matrix ([][]float64)` — the coefficient matrix of the system (size (m \times n))
+`A -> Matrix (list[list[float]])` — the coefficient matrix of the system (size (m \times n))
 
-`y -> Vector2 ([]float64)` — the right-hand side vector (length (m))
+`y -> Vector (list[float])` — the right-hand side vector (length (m))
 
 ### Returns
 
-`Vector2 ([]float64)` — the least squares solution vector (\vec{x}) (length (n)); returns nil if the solution fails.
-
+`Vector (list[float])` — the least squares solution vector (\vec{x}) (length (n)).

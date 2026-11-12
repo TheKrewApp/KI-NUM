@@ -1,14 +1,10 @@
-import matrix
-from matrix import Matrix
-from vector import Vector2
+from matrix import Matrix, mul, mul_vec, transpose
+from vector import Vector
 
-from .gausspivot import GaussPivot
+from .gausspivot import gauss_pivot
 
 
-def LSS(A: Matrix, y: Vector2):
-    """LSS solves the least squares problem for A*x = y.
-    Returns the least squares solution vector x."""
-    AT = matrix.Transpose(A)
-    ATA = matrix.Mul(AT, A)
-    ATy = matrix.MulVec(AT, y)
-    return GaussPivot(ATA, ATy)
+def lss(a: Matrix, y: Vector) -> Vector:
+    """Solve the least squares problem A x = y via the normal equations."""
+    at = transpose(a)
+    return gauss_pivot(mul(at, a), mul_vec(at, y))

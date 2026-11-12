@@ -1,20 +1,12 @@
-import logging
-
-from vector import Vector2
-
-log = logging.getLogger("num")
+from vector import Vector
 
 
-def NewtonEvaluation(t: Vector2, x: Vector2, coef: Vector2):
-    if len(x) == 0 or len(coef) == 0 or len(t) == 0:
-        log.error("Nil values are not supported.")
-        return None
+def newton_evaluation(t: Vector, x: Vector, coef: Vector) -> Vector:
+    """Evaluate a Newton-form polynomial (coefficients from newton_interpolation) at each t."""
+    if not t or not x or not coef:
+        raise ValueError("empty input is not supported")
 
-    n = len(coef)
-    m = len(t)
-    res = Vector2([coef[n - 1]] * m)
-
-    for i in range(n - 2, -1, -1):
-        for j in range(m):
-            res[j] = res[j] * (t[j] - x[i]) + coef[i]
+    res = [coef[-1]] * len(t)
+    for xi, ci in zip(reversed(x[: len(coef) - 1]), reversed(coef[:-1])):
+        res = [r * (tj - xi) + ci for r, tj in zip(res, t)]
     return res

@@ -1,28 +1,19 @@
-import logging
+from math import prod
 
-from vector import Vector2, fdiv
-
-log = logging.getLogger("num")
+from vector import Vector
 
 
-def Lagrange(t: Vector2, x: Vector2, y: Vector2):
+def lagrange(t: Vector, x: Vector, y: Vector) -> Vector:
+    """Evaluate the Lagrange interpolating polynomial through (x, y) at each t."""
     if len(x) != len(y):
-        log.error("Mismatched lengths for x and y.")
-        return None
+        raise ValueError("mismatched lengths for x and y")
+    if not x or not t:
+        raise ValueError("empty input is not supported")
 
-    ln = len(x)
-    lt = len(t)
-
-    if ln == 0 or lt == 0:
-        log.error("Nil values are not supported.")
-        return None
-
-    total = Vector2([0.0] * lt)
-    for k in range(lt):
-        for i in range(ln):
-            m = 1.0
-            for j in range(ln):
-                if j != i:
-                    m *= fdiv(t[k] - x[j], x[i] - x[j])
-            total[k] += y[i] * m
-    return total
+    return [
+        sum(
+            yi * prod((tk - xj) / (xi - xj) for j, xj in enumerate(x) if j != i)
+            for i, (xi, yi) in enumerate(zip(x, y))
+        )
+        for tk in t
+    ]

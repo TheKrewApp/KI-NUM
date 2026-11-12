@@ -1,41 +1,22 @@
-import logging
 import math
 
-import matrix
 import methods
 import plotting
-from vector import Vector2
-
-log = logging.getLogger("num")
+from matrix import Matrix
 
 
-def Main_18_02_2024():
+def main_18_02_2024() -> None:
     points = 10
     res = 100
 
-    A = matrix.NewMatrix(points)
-    y = Vector2([0.0] * points)
+    a = Matrix([math.cos((i - 1) * j) - j for j in range(1, points + 1)] for i in range(1, points + 1))
+    y = [math.sin(i) for i in range(1, points + 1)]
 
-    for i in range(1, points + 1):
-        for j in range(1, points + 1):
-            x = float(i) - 1.0
-            x = x * float(j)
-            A[i - 1][j - 1] = math.cos(x) - float(j)
-        y[i - 1] = math.sin(float(i))
+    coefs = methods.lss(a, y)
 
-    lss = methods.LSS(A, y)
+    t = [i * points / res for i in range(1, res + 1)]
+    hv = methods.horner(t, coefs)
 
-    t = Vector2([0.0] * res)
-    for i in range(1, res + 1):
-        t[i - 1] = float(i) * float(points) / float(res)
-
-    hv = methods.Horner(t, lss)
-    g = plotting.NewGraph("Polynomial Interpolation", "x", "y")
-    g.AddLine(t, hv, res, (255, 0, 0, 255), 2)
-
-    # Save to PNG
-    try:
-        g.Save(12, 8, "18_02_2024.png")
-    except Exception as e:
-        log.error("Error saving graph: %s", e)
-        return
+    g = plotting.Graph("Polynomial Interpolation", "x", "y")
+    g.add_line(t, hv, color="red", width=2)
+    g.save("18_02_2024.png", 12, 8)

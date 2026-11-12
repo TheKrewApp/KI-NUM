@@ -1,3 +1,3 @@
-from .vector import Vector2, Vector2i, fdiv
+from .vector import IntVector, Vector
 
-__all__ = ["Vector2", "Vector2i", "fdiv"]
+__all__ = ["Vector", "IntVector"]

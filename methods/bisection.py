@@ -1,16 +1,14 @@
-import logging
-
-log = logging.getLogger("num")
+from typing import Callable
 
 
-def Bisection(f, a: float, b: float, tol: float, maxIter: int):
+def bisection(f: Callable[[float], float], a: float, b: float, tol: float, max_iter: int) -> float:
+    """Find a root of f in [a, b]. Raises ValueError without a sign change,
+    RuntimeError if it does not converge."""
     fa = f(a)
-    fb = f(b)
-    if fa * fb > 0:
-        log.error("No sign change, can't guarantee a root")
-        return None
+    if fa * f(b) > 0:
+        raise ValueError("no sign change, can't guarantee a root")
 
-    for _ in range(maxIter):
+    for _ in range(max_iter):
         c = (a + b) / 2
         fc = f(c)
 
@@ -19,9 +17,6 @@ def Bisection(f, a: float, b: float, tol: float, maxIter: int):
 
         if fa * fc < 0:
             b = c
-            fb = fc
         else:
-            a = c
-            fa = fc
-    log.error("Did not converge")
-    return None
+            a, fa = c, fc
+    raise RuntimeError("did not converge")

@@ -1,3 +1,3 @@
-from .plotting import Graph, NewGraph
+from .plotting import Graph
 
-__all__ = ["Graph", "NewGraph"]
+__all__ = ["Graph"]

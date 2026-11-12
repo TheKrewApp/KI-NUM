@@ -1,45 +1,27 @@
-import logging
-import math
+from math import isfinite
 
-import matrix
-from matrix import Matrix
-from vector import Vector2
+from matrix import Matrix, mul_vec
+from vector import Vector
 
-log = logging.getLogger("num")
+from ._checks import square_system
 
 
-def GaussSeidel(a: Matrix, b: Vector2, maxIter: int, tol: float):
+def gauss_seidel(a: Matrix, b: Vector, max_iter: int, tol: float) -> Vector:
+    """Solve Ax = b iteratively. Raises RuntimeError if it does not converge."""
+    a = square_system(a, b)
     n = len(b)
-    if n != len(a) or n != len(a[0]):
-        log.error("Mismatched lenghts")
-        return None
-    x = Vector2([0.0] * n)
-    # max iterations
-    for _ in range(maxIter):
-        for i in range(n):
-            s = 0.0
-            for k in range(len(a[i])):
-                if k != i:
-                    s += a[i][k] * x[k]
-            if a[i][i] == 0:
-                log.error("Zero diagonal element in GaussSeidel")
-                return None
-            x[i] = (b[i] - s) / a[i][i]
+    x = [0.0] * n
+    for _ in range(max_iter):
+        for i, row in enumerate(a):
+            if row[i] == 0:
+                raise ValueError("zero diagonal element in gauss_seidel")
+            s = sum(v * x[k] for k, v in enumerate(row) if k != i)
+            x[i] = (b[i] - s) / row[i]
 
-        Ax = matrix.MulVec(a, x)
-        if Ax is None:
-            log.error("Ax is nil in MulVec")
-            return None
-        for v in Ax:
-            if math.isnan(v) or math.isinf(v):
-                log.error("Did not converge")
-                return None
+        ax = mul_vec(a, x)
+        if not all(map(isfinite, ax)):
+            raise RuntimeError("did not converge")
 
-        s = 0.0
-        for i in range(len(Ax)):
-            s += abs(Ax[i] - b[i])
-        # tolerance
-        if s < tol:
+        if sum(abs(p - q) for p, q in zip(ax, b)) < tol:
             return x
-    log.error("Did not converge")
-    return None
+    raise RuntimeError("did not converge")

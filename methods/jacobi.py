@@ -1,42 +1,25 @@
-import logging
-import math
+from math import isfinite
 
-import matrix
-from matrix import Matrix
-from vector import Vector2, fdiv
+from matrix import Matrix, mul_vec
+from vector import Vector
 
-log = logging.getLogger("num")
+from ._checks import square_system
 
 
-def Jacobi(a: Matrix, b: Vector2, maxIter: int, tol: float):
-    n = len(a)
-    if n != len(a) or n != len(a[0]):
-        log.error("Mismatched lenghts")
-        return None
-    x = Vector2([0.0] * n)
-    x0 = Vector2([0.0] * n)
-    for _ in range(maxIter):
-        for i in range(n):
-            s = 0.0
-            for index, el in enumerate(a[i]):
-                s += el * x0[index]
-            x[i] = fdiv(b[i] - s + a[i][i] * x0[i], a[i][i])
-        x0[:] = x
+def jacobi(a: Matrix, b: Vector, max_iter: int, tol: float) -> Vector:
+    """Solve Ax = b iteratively. Raises RuntimeError if it does not converge."""
+    a = square_system(a, b)
+    x = [0.0] * len(b)
+    for _ in range(max_iter):
+        x = [
+            (b[i] - sum(v * x[k] for k, v in enumerate(row) if k != i)) / row[i]
+            for i, row in enumerate(a)
+        ]
 
-        Ax = matrix.MulVec(a, x0)
-        if Ax is None:
-            log.error("Ax is nil in MulVec")
-            return None
-        for v in Ax:
-            if math.isnan(v) or math.isinf(v):
-                log.error("Did not converge")
-                return None
+        ax = mul_vec(a, x)
+        if not all(map(isfinite, ax)):
+            raise RuntimeError("did not converge")
 
-        s = 0.0
-        for i in range(len(Ax)):
-            s += abs(Ax[i] - b[i])
-        # tolerance
-        if s < tol:
-            return x0
-    log.error("Did not converge")
-    return None
+        if sum(abs(p - q) for p, q in zip(ax, b)) < tol:
+            return x
+    raise RuntimeError("did not converge")
